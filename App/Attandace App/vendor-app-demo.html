@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AALI Vendor Portal - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            max-width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .time {
+            font-weight: 600;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        .content.no-nav {
+            padding-bottom: 20px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+        }
+
+        .app-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .app-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .app-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .login-form {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-flex {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-flex .btn {
+            flex: 1;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            padding-bottom: 25px;
+            flex-shrink: 0;
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .vendor-name {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            background: #f7f8fa;
+            flex-shrink: 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Action Cards */
+        .action-section {
+            padding: 20px;
+        }
+
+        .action-section h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .action-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .action-card.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .action-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .action-content {
+            flex: 1;
+        }
+
+        .action-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .action-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Screen Header */
+        .screen-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .screen-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 20px;
+        }
+
+        .add-link {
+            display: inline-block;
+            color: #667eea;
+            font-size: 13px;
+            margin-top: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .add-link:hover {
+            text-decoration: underline;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        /* History List */
+        .history-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #e9ecef;
+            flex-shrink: 0;
+        }
+
+        .history-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .history-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .history-container {
+            padding: 20px;
+        }
+
+        .month-selector {
+            margin-bottom: 20px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .history-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .history-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .history-code {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .history-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .history-stat {
+            font-size: 12px;
+        }
+
+        .history-stat-label {
+            color: #6c757d;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .history-stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #6c757d;
+        }
+
+        .nav-item.active .nav-label {
+            color: #667eea;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .modal h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .modal p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+        }
+
+        /* Demo Controls */
+        .demo-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            max-width: 200px;
+        }
+
+        .demo-controls h4 {
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .demo-controls button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 5px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .demo-controls button:hover {
+            background: #5568d3;
+        }
+
+        @media (max-width: 768px) {
+            .demo-controls {
+                display: none;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Demo Controls -->
+    <div class="demo-controls">
+        <h4>🎬 Demo Controls</h4>
+        <button onclick="resetDemo()">🔄 Reset Demo</button>
+        <button onclick="quickAddVehicle()">🚗 Add Vehicle</button>
+        <button onclick="quickAddDriver()">👤 Add Driver</button>
+        <button onclick="quickCreateDeployment()">📦 Create Deployment</button>
+    </div>
+
+    <div class="phone-frame">
+
+        <!-- Login Screen -->
+        <div class="content screen active no-nav" id="loginScreen">
+            <div class="login-container">
+                <div class="app-logo">🏢</div>
+                <div class="app-title">AALI Vendor Portal</div>
+                <div class="app-subtitle">Fleet & Deployment Management</div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" placeholder="Enter username" value="abc_transport">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter password" value="password123">
+                    </div>
+                    <button class="btn btn-primary" onclick="login()">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div class="content screen" id="dashboardScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="dashboard-header">
+                <div class="welcome-text">Welcome back,</div>
+                <div class="vendor-name" id="vendorName">ABC Transport Services</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🚗</div>
+                    <div class="stat-label">Total Vehicles</div>
+                    <div class="stat-value" id="totalVehicles">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-label">Active Deployed</div>
+                    <div class="stat-value" id="activeDeployments">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏸️</div>
+                    <div class="stat-label">Idle Vehicles</div>
+                    <div class="stat-value" id="idleVehicles">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-label">Total Drivers</div>
+                    <div class="stat-value" id="totalDrivers">0</div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h3>⚡ Quick Actions</h3>
+                
+                <div class="action-card primary" onclick="showScreen('createDeploymentScreen')">
+                    <div class="action-icon">📦</div>
+                    <div class="action-content">
+                        <div class="action-title">Create New Deployment</div>
+                        <div class="action-subtitle">Assign driver & vehicle to client</div>
+                    </div>
+                </div>
+
+                <div class="action-card" onclick="showScreen('addVehicleScreen')">
+                    <div class="action-icon">🚗</div>
+                    <div class="action-content">
+                        <div class="action-title">Add New Vehicle</div>
+                        <div class="action-subtitle">Register vehicle to your fleet</div>
+                    </div>
+                </div>
+
+                <div class="action-card" onclick="showScreen('addDriverScreen')">
+                    <div class="action-icon">👤</div>
+                    <div class="action-content">
+                        <div class="action-title">Add New Driver</div>
+                        <div class="action-subtitle">Register driver to your team</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item active" onclick="showScreen('dashboardScreen')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Home</div>
+                </div>
+                <div class="nav-item" onclick="showScreen('createDeploymentScreen')">
+                    <div class="nav-icon">📦</div>
+                    <div class="nav-label">Deploy</div>
+                </div>
+                <div class="nav-item" onclick="showScreen('historyScreen')">
+                    <div class="nav-icon">📊</div>
+                    <div class="nav-label">History</div>
+                </div>
+                <div class="nav-item" onclick="alert('Settings coming soon')">
+                    <div class="nav-icon">⚙️</div>
+                    <div class="nav-label">More</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Deployment Screen -->
+        <div class="content screen no-nav" id="createDeploymentScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime2">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="screen-header">
+                <h2>📦 Create Deployment</h2>
+            </div>
+
+            <div class="form-container">
+                <form id="deploymentForm">
+                    <div class="form-group">
+                        <label>Select Driver *</label>
+                        <select id="driverSelect">
+                            <option value="">-- Choose Driver --</option>
+                        </select>
+                        <a class="add-link" onclick="showScreen('addDriverScreen')">+ Add New Driver</a>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Vehicle *</label>
+                        <select id="vehicleSelect">
+                            <option value="">-- Choose Vehicle --</option>
+                        </select>
+                        <a class="add-link" onclick="showScreen('addVehicleScreen')">+ Add New Vehicle</a>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Client *</label>
+                        <select id="clientSelect">
+                            <option value="">-- Choose Client --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deployment Type</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="deploymentType" value="Regular" checked id="typeRegular">
+                                <label for="typeRegular" style="margin: 0;">Regular</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="deploymentType" value="Adhoc" id="typeAdhoc">
+                                <label for="typeAdhoc" style="margin: 0;">Adhoc</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Date *</label>
+                        <input type="date" id="startDate" value="2026-02-10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Time *</label>
+                        <input type="time" id="startTime" value="09:00">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expected KM</label>
+                        <input type="number" id="expectedKm" placeholder="e.g., 50">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Comments</label>
+                        <textarea id="deploymentComments" placeholder="Optional notes..."></textarea>
+                    </div>
+
+                    <div class="btn-flex">
+                        <button type="button" class="btn btn-success" onclick="createDeployment()">Create & Start</button>
+                        <button type="button" class="btn btn-secondary" onclick="showScreen('dashboardScreen')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Driver Screen -->
+        <div class="content screen no-nav" id="addDriverScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime3">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="screen-header">
+                <h2>👤 Add New Driver</h2>
+            </div>
+
+            <div class="form-container">
+                <form id="addDriverForm">
+                    <div class="form-group">
+                        <label>Driver Name *</label>
+                        <input type="text" id="driverName" placeholder="e.g., Rajesh Kumar">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employee Code</label>
+                        <input type="text" id="empCode" placeholder="e.g., VEND-ABC-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Number *</label>
+                        <input type="tel" id="driverContact" placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="driverAddress" placeholder="Complete address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>License Number *</label>
+                        <input type="text" id="licenseNumber" placeholder="e.g., DL1234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label>License Expiry Date *</label>
+                        <input type="date" id="licenseExpiry">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Designation</label>
+                        <select id="designation">
+                            <option value="Driver">Driver</option>
+                            <option value="Supervisor">Supervisor</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-flex">
+                        <button type="button" class="btn btn-success" onclick="addDriver()">Add Driver</button>
+                        <button type="button" class="btn btn-secondary" onclick="goBackFromDriverScreen()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Vehicle Screen -->
+        <div class="content screen no-nav" id="addVehicleScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime4">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="screen-header">
+                <h2>🚗 Add New Vehicle</h2>
+            </div>
+
+            <div class="form-container">
+                <form id="addVehicleForm">
+                    <div class="form-group">
+                        <label>Registration Number *</label>
+                        <input type="text" id="regNo" placeholder="e.g., DL01AB1234">
+                    </div>
+
+                    <div class="form-group">
+                        <label>VIN/Chassis Number *</label>
+                        <input type="text" id="vinId" placeholder="e.g., VEND-ABC-VEH-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Model/OEM *</label>
+                        <select id="modelOem">
+                            <option value="">-- Select Model --</option>
+                            <option value="Tata Ace EV">Tata Ace EV</option>
+                            <option value="Mahindra Treo">Mahindra Treo</option>
+                            <option value="Piaggio Ape E-City">Piaggio Ape E-City</option>
+                            <option value="Euler HiLoad">Euler HiLoad</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ownership Mode</label>
+                        <select id="ownershipMode">
+                            <option value="VendorOperated">Vendor Operated</option>
+                            <option value="Leased">Leased</option>
+                            <option value="CompanyOwned">Company Owned</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Length (feet)</label>
+                        <input type="number" id="vehicleLength" placeholder="e.g., 10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Insurance Renewal Date *</label>
+                        <input type="date" id="insuranceDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>RC Renewal Date *</label>
+                        <input type="date" id="rcDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Location</label>
+                        <select id="vehicleLocation">
+                            <option value="1">AALI Parking Hub</option>
+                            <option value="2">Amazon Gurugram Hub</option>
+                            <option value="3">Flipkart Manesar Hub</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-flex">
+                        <button type="button" class="btn btn-success" onclick="addVehicle()">Add Vehicle</button>
+                        <button type="button" class="btn btn-secondary" onclick="goBackFromVehicleScreen()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- History Screen -->
+        <div class="content screen" id="historyScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime5">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="screen-header">
+                <h2>📊 Deployment History</h2>
+            </div>
+
+            <div class="history-tabs">
+                <div class="history-tab active" onclick="switchHistoryTab('driver')">By Driver</div>
+                <div class="history-tab" onclick="switchHistoryTab('vehicle')">By Vehicle</div>
+            </div>
+
+            <div class="history-container">
+                <div class="month-selector">
+                    <div class="form-group">
+                        <label>Filter Month</label>
+                        <select id="monthFilter" onchange="updateHistory()">
+                            <option value="2026-02">February 2026</option>
+                            <option value="2026-01">January 2026</option>
+                            <option value="2025-12">December 2025</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="historyDriverView">
+                    <!-- Driver history cards will be inserted here -->
+                </div>
+
+                <div id="historyVehicleView" style="display: none;">
+                    <!-- Vehicle history cards will be inserted here -->
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="showScreen('dashboardScreen')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Home</div>
+                </div>
+                <div class="nav-item" onclick="showScreen('createDeploymentScreen')">
+                    <div class="nav-icon">📦</div>
+                    <div class="nav-label">Deploy</div>
+                </div>
+                <div class="nav-item active" onclick="showScreen('historyScreen')">
+                    <div class="nav-icon">📊</div>
+                    <div class="nav-label">History</div>
+                </div>
+                <div class="nav-item" onclick="alert('Settings coming soon')">
+                    <div class="nav-icon">⚙️</div>
+                    <div class="nav-label">More</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="appModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">✅</div>
+            <h2 id="modalTitle">Success</h2>
+            <p id="modalMessage">Operation completed successfully</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="modalConfirmBtn" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let appState = {
+            vendor: null,
+            vehicles: [],
+            drivers: [],
+            deployments: [],
+            clients: [
+                { id: 1, name: 'Amazon', location: 'Gurugram Hub' },
+                { id: 2, name: 'Flipkart', location: 'Manesar Hub' },
+                { id: 3, name: 'BigBasket', location: 'Dwarka Hub' },
+                { id: 4, name: 'Swiggy', location: 'Connaught Place' }
+            ],
+            currentHistoryView: 'driver',
+            returnScreen: null
+        };
+
+        // Initialize
+        function init() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadSampleData();
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+            const timeStr = `${displayHours}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+            
+            document.querySelectorAll('[id^="currentTime"]').forEach(el => {
+                el.textContent = timeStr;
+            });
+        }
+
+        // Load sample data
+        function loadSampleData() {
+            appState.vehicles = [
+                { id: 1, regNo: 'AALI-EV-042', vinId: 'VEND-ABC-VEH-001', model: 'Tata Ace EV', status: 'Idle' },
+                { id: 2, regNo: 'AALI-EV-043', vinId: 'VEND-ABC-VEH-002', model: 'Mahindra Treo', status: 'Idle' }
+            ];
+            
+            appState.drivers = [
+                { id: 1, name: 'Rajesh Kumar', empCode: 'VEND-ABC-001', contact: '+91 9876543210', status: 'Available' },
+                { id: 2, name: 'Amit Singh', empCode: 'VEND-ABC-002', contact: '+91 8765432109', status: 'Available' }
+            ];
+
+            appState.deployments = [
+                { id: 1, driverId: 1, vehicleId: 1, clientId: 1, date: '2026-02-09', km: 55, month: '2026-02' },
+                { id: 2, driverId: 1, vehicleId: 1, clientId: 2, date: '2026-02-08', km: 62, month: '2026-02' },
+                { id: 3, driverId: 2, vehicleId: 2, clientId: 1, date: '2026-02-09', km: 45, month: '2026-02' }
+            ];
+        }
+
+        // Login
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showAlert('⚠️', 'Error', 'Please enter username and password');
+                return;
+            }
+
+            if (username === 'abc_transport' && password === 'password123') {
+                appState.vendor = {
+                    id: 1,
+                    name: 'ABC Transport Services',
+                    username: 'abc_transport'
+                };
+
+                showAlert('✅', 'Login Successful', 'Welcome to AALI Vendor Portal!');
+                setTimeout(() => {
+                    closeModal();
+                    showScreen('dashboardScreen');
+                    updateDashboard();
+                }, 1500);
+            } else {
+                showAlert('❌', 'Login Failed', 'Invalid username or password');
+            }
+        }
+
+        // Screen Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (screenId === 'dashboardScreen') {
+                updateDashboard();
+            } else if (screenId === 'createDeploymentScreen') {
+                updateDeploymentForm();
+            } else if (screenId === 'historyScreen') {
+                updateHistory();
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('vendorName').textContent = appState.vendor.name;
+            document.getElementById('totalVehicles').textContent = appState.vehicles.length;
+            
+            const activeDeployments = appState.deployments.filter(d => !d.endTime).length;
+            document.getElementById('activeDeployments').textContent = activeDeployments;
+            
+            const idleVehicles = appState.vehicles.filter(v => v.status === 'Idle').length;
+            document.getElementById('idleVehicles').textContent = idleVehicles;
+            
+            document.getElementById('totalDrivers').textContent = appState.drivers.length;
+        }
+
+        // Update Deployment Form
+        function updateDeploymentForm() {
+            const driverSelect = document.getElementById('driverSelect');
+            const vehicleSelect = document.getElementById('vehicleSelect');
+            const clientSelect = document.getElementById('clientSelect');
+
+            // Update drivers
+            driverSelect.innerHTML = '<option value="">-- Choose Driver --</option>';
+            appState.drivers.forEach(driver => {
+                const option = document.createElement('option');
+                option.value = driver.id;
+                option.textContent = `${driver.name} (${driver.empCode})`;
+                driverSelect.appendChild(option);
+            });
+
+            // Update vehicles
+            vehicleSelect.innerHTML = '<option value="">-- Choose Vehicle --</option>';
+            appState.vehicles.forEach(vehicle => {
+                const option = document.createElement('option');
+                option.value = vehicle.id;
+                option.textContent = `${vehicle.regNo} (${vehicle.model})`;
+                vehicleSelect.appendChild(option);
+            });
+
+            // Update clients
+            clientSelect.innerHTML = '<option value="">-- Choose Client --</option>';
+            appState.clients.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.id;
+                option.textContent = `${client.name} - ${client.location}`;
+                clientSelect.appendChild(option);
+            });
+        }
+
+        // Create Deployment
+        function createDeployment() {
+            const driverId = parseInt(document.getElementById('driverSelect').value);
+            const vehicleId = parseInt(document.getElementById('vehicleSelect').value);
+            const clientId = parseInt(document.getElementById('clientSelect').value);
+            const deploymentType = document.querySelector('input[name="deploymentType"]:checked').value;
+            const startDate = document.getElementById('startDate').value;
+            const startTime = document.getElementById('startTime').value;
+            const expectedKm = document.getElementById('expectedKm').value;
+            const comments = document.getElementById('deploymentComments').value;
+
+            if (!driverId || !vehicleId || !clientId || !startDate || !startTime) {
+                showAlert('⚠️', 'Missing Information', 'Please fill all required fields (*)');
+                return;
+            }
+
+            // Check if driver is already deployed
+            const driverDeployed = appState.deployments.find(d => !d.endTime && d.driverId === driverId);
+            if (driverDeployed) {
+                showAlert('⚠️', 'Driver Unavailable', 'This driver is already on an active deployment');
+                return;
+            }
+
+            // Check if vehicle is already deployed
+            const vehicleDeployed = appState.deployments.find(d => !d.endTime && d.vehicleId === vehicleId);
+            if (vehicleDeployed) {
+                showAlert('⚠️', 'Vehicle Unavailable', 'This vehicle is already deployed');
+                return;
+            }
+
+            const driver = appState.drivers.find(d => d.id === driverId);
+            const vehicle = appState.vehicles.find(v => v.id === vehicleId);
+            const client = appState.clients.find(c => c.id === clientId);
+
+            const deployment = {
+                id: appState.deployments.length + 1,
+                driverId: driverId,
+                vehicleId: vehicleId,
+                clientId: clientId,
+                deploymentType: deploymentType,
+                startDate: startDate,
+                startTime: startTime,
+                expectedKm: expectedKm,
+                comments: comments,
+                month: startDate.substring(0, 7)
+            };
+
+            appState.deployments.push(deployment);
+
+            // Update vehicle status
+            vehicle.status = 'Running';
+            driver.status = 'On Duty';
+
+            showAlert('✅', 'Deployment Created', `Driver: ${driver.name}\nVehicle: ${vehicle.regNo}\nClient: ${client.name}\n\nDeployment started successfully!`);
+            
+            // Clear form
+            document.getElementById('deploymentForm').reset();
+            document.getElementById('startDate').value = '2026-02-10';
+            document.getElementById('startTime').value = '09:00';
+            document.querySelector('input[name="deploymentType"][value="Regular"]').checked = true;
+
+            setTimeout(() => {
+                closeModal();
+                showScreen('dashboardScreen');
+            }, 2000);
+        }
+
+        // Add Driver
+        function addDriver() {
+            const name = document.getElementById('driverName').value;
+            const empCode = document.getElementById('empCode').value;
+            const contact = document.getElementById('driverContact').value;
+            const address = document.getElementById('driverAddress').value;
+            const license = document.getElementById('licenseNumber').value;
+            const licenseExpiry = document.getElementById('licenseExpiry').value;
+            const designation = document.getElementById('designation').value;
+
+            if (!name || !contact || !license || !licenseExpiry) {
+                showAlert('⚠️', 'Missing Information', 'Please fill all required fields (*)');
+                return;
+            }
+
+            const driver = {
+                id: appState.drivers.length + 1,
+                name: name,
+                empCode: empCode || `VEND-ABC-${String(appState.drivers.length + 1).padStart(3, '0')}`,
+                contact: contact,
+                address: address,
+                license: license,
+                licenseExpiry: licenseExpiry,
+                designation: designation,
+                status: 'Available'
+            };
+
+            appState.drivers.push(driver);
+
+            showAlert('✅', 'Driver Added', `${driver.name} has been added to your team successfully!`);
+            
+            // Clear form
+            document.getElementById('addDriverForm').reset();
+            document.getElementById('designation').value = 'Driver';
+
+            setTimeout(() => {
+                closeModal();
+                if (appState.returnScreen === 'createDeploymentScreen') {
+                    showScreen('createDeploymentScreen');
+                    appState.returnScreen = null;
+                } else {
+                    showScreen('dashboardScreen');
+                }
+            }, 1500);
+        }
+
+        // Add Vehicle
+        function addVehicle() {
+            const regNo = document.getElementById('regNo').value;
+            const vinId = document.getElementById('vinId').value;
+            const model = document.getElementById('modelOem').value;
+            const ownership = document.getElementById('ownershipMode').value;
+            const length = document.getElementById('vehicleLength').value;
+            const insurance = document.getElementById('insuranceDate').value;
+            const rcDate = document.getElementById('rcDate').value;
+            const location = document.getElementById('vehicleLocation').value;
+
+            if (!regNo || !vinId || !model || !insurance || !rcDate) {
+                showAlert('⚠️', 'Missing Information', 'Please fill all required fields (*)');
+                return;
+            }
+
+            // Check duplicate reg number
+            if (appState.vehicles.find(v => v.regNo === regNo)) {
+                showAlert('⚠️', 'Duplicate Vehicle', 'A vehicle with this registration number already exists');
+                return;
+            }
+
+            const vehicle = {
+                id: appState.vehicles.length + 1,
+                regNo: regNo,
+                vinId: vinId,
+                model: model,
+                ownership: ownership,
+                length: length,
+                insurance: insurance,
+                rcDate: rcDate,
+                location: location,
+                status: 'Idle'
+            };
+
+            appState.vehicles.push(vehicle);
+
+            showAlert('✅', 'Vehicle Added', `${vehicle.regNo} (${vehicle.model}) has been added to your fleet successfully!`);
+            
+            // Clear form
+            document.getElementById('addVehicleForm').reset();
+            document.getElementById('ownershipMode').value = 'VendorOperated';
+            document.getElementById('vehicleLocation').value = '1';
+
+            setTimeout(() => {
+                closeModal();
+                if (appState.returnScreen === 'createDeploymentScreen') {
+                    showScreen('createDeploymentScreen');
+                    appState.returnScreen = null;
+                } else {
+                    showScreen('dashboardScreen');
+                }
+            }, 1500);
+        }
+
+        // History
+        function switchHistoryTab(view) {
+            appState.currentHistoryView = view;
+            
+            document.querySelectorAll('.history-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (view === 'driver') {
+                document.getElementById('historyDriverView').style.display = 'block';
+                document.getElementById('historyVehicleView').style.display = 'none';
+            } else {
+                document.getElementById('historyDriverView').style.display = 'none';
+                document.getElementById('historyVehicleView').style.display = 'block';
+            }
+            
+            updateHistory();
+        }
+
+        function updateHistory() {
+            const month = document.getElementById('monthFilter').value;
+            
+            if (appState.currentHistoryView === 'driver') {
+                updateDriverHistory(month);
+            } else {
+                updateVehicleHistory(month);
+            }
+        }
+
+        function updateDriverHistory(month) {
+            const container = document.getElementById('historyDriverView');
+            
+            if (appState.drivers.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">No drivers registered yet</div></div>';
+                return;
+            }
+
+            let html = '';
+            
+            appState.drivers.forEach(driver => {
+                const deployments = appState.deployments.filter(d => 
+                    d.driverId === driver.id && d.month === month
+                );
+                
+                const totalDeployments = deployments.length;
+                const totalKm = deployments.reduce((sum, d) => sum + (d.km || 0), 0);
+                const avgKm = totalDeployments > 0 ? (totalKm / totalDeployments).toFixed(1) : 0;
+                
+                html += `
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <div>
+                                <div class="history-name">${driver.name}</div>
+                                <div class="history-code">${driver.empCode}</div>
+                            </div>
+                        </div>
+                        <div class="history-stats">
+                            <div class="history-stat">
+                                <span class="history-stat-label">Total Deployments</span>
+                                <div class="history-stat-value">${totalDeployments}</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Total KM</span>
+                                <div class="history-stat-value">${totalKm}</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Avg KM/Trip</span>
+                                <div class="history-stat-value">${avgKm}</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Active Days</span>
+                                <div class="history-stat-value">${totalDeployments}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function updateVehicleHistory(month) {
+            const container = document.getElementById('historyVehicleView');
+            
+            if (appState.vehicles.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">🚗</div><div class="empty-text">No vehicles registered yet</div></div>';
+                return;
+            }
+
+            let html = '';
+            
+            appState.vehicles.forEach(vehicle => {
+                const deployments = appState.deployments.filter(d => 
+                    d.vehicleId === vehicle.id && d.month === month
+                );
+                
+                const totalDeployments = deployments.length;
+                const totalKm = deployments.reduce((sum, d) => sum + (d.km || 0), 0);
+                const utilization = ((totalDeployments / 30) * 100).toFixed(0);
+                
+                html += `
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <div>
+                                <div class="history-name">${vehicle.regNo}</div>
+                                <div class="history-code">${vehicle.model}</div>
+                            </div>
+                        </div>
+                        <div class="history-stats">
+                            <div class="history-stat">
+                                <span class="history-stat-label">Total Deployments</span>
+                                <div class="history-stat-value">${totalDeployments}</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Total KM</span>
+                                <div class="history-stat-value">${totalKm}</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Utilization</span>
+                                <div class="history-stat-value">${utilization}%</div>
+                            </div>
+                            <div class="history-stat">
+                                <span class="history-stat-label">Active Days</span>
+                                <div class="history-stat-value">${totalDeployments}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Navigation helpers
+        function goBackFromDriverScreen() {
+            if (appState.returnScreen) {
+                showScreen(appState.returnScreen);
+                appState.returnScreen = null;
+            } else {
+                showScreen('dashboardScreen');
+            }
+        }
+
+        function goBackFromVehicleScreen() {
+            if (appState.returnScreen) {
+                showScreen(appState.returnScreen);
+                appState.returnScreen = null;
+            } else {
+                showScreen('dashboardScreen');
+            }
+        }
+
+        // Modal Functions
+        function showAlert(icon, title, message) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('appModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('appModal').classList.remove('active');
+        }
+
+        // Demo Control Functions
+        function resetDemo() {
+            appState.vehicles = [];
+            appState.drivers = [];
+            appState.deployments = [];
+            appState.vendor = null;
+            
+            showScreen('loginScreen');
+            document.getElementById('username').value = 'abc_transport';
+            document.getElementById('password').value = 'password123';
+            
+            showAlert('🔄', 'Demo Reset', 'All data has been cleared. You can start fresh!');
+        }
+
+        function quickAddVehicle() {
+            const vehicle = {
+                id: appState.vehicles.length + 1,
+                regNo: `DL0${appState.vehicles.length + 1}AB${1000 + appState.vehicles.length}`,
+                vinId: `VEND-ABC-VEH-${String(appState.vehicles.length + 1).padStart(3, '0')}`,
+                model: 'Tata Ace EV',
+                status: 'Idle'
+            };
+            
+            appState.vehicles.push(vehicle);
+            updateDashboard();
+            updateDeploymentForm();
+            
+            showAlert('✅', 'Quick Add', `Vehicle ${vehicle.regNo} added successfully!`);
+        }
+
+        function quickAddDriver() {
+            const names = ['Vikram Sharma', 'Suresh Verma', 'Deepak Kumar', 'Ravi Singh'];
+            const name = names[appState.drivers.length % names.length];
+            
+            const driver = {
+                id: appState.drivers.length + 1,
+                name: name,
+                empCode: `VEND-ABC-${String(appState.drivers.length + 1).padStart(3, '0')}`,
+                contact: `+91 ${9000000000 + appState.drivers.length}`,
+                status: 'Available'
+            };
+            
+            appState.drivers.push(driver);
+            updateDashboard();
+            updateDeploymentForm();
+            
+            showAlert('✅', 'Quick Add', `Driver ${driver.name} added successfully!`);
+        }
+
+        function quickCreateDeployment() {
+            if (appState.drivers.length === 0 || appState.vehicles.length === 0) {
+                showAlert('⚠️', 'Cannot Create', 'Please add at least one driver and one vehicle first');
+                return;
+            }
+
+            const driver = appState.drivers.find(d => d.status === 'Available');
+            const vehicle = appState.vehicles.find(v => v.status === 'Idle');
+
+            if (!driver || !vehicle) {
+                showAlert('⚠️', 'No Resources', 'All drivers and vehicles are currently deployed');
+                return;
+            }
+
+            const deployment = {
+                id: appState.deployments.length + 1,
+                driverId: driver.id,
+                vehicleId: vehicle.id,
+                clientId: 1,
+                date: '2026-02-10',
+                km: Math.floor(Math.random() * 50) + 30,
+                month: '2026-02'
+            };
+
+            appState.deployments.push(deployment);
+            driver.status = 'On Duty';
+            vehicle.status = 'Running';
+
+            updateDashboard();
+            
+            showAlert('✅', 'Quick Deploy', `${driver.name} deployed with ${vehicle.regNo} to Amazon`);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>

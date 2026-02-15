@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewego | Empowering Sustainable Transportation</title>
+    <meta name="description" content="Building ESG-focused EV Fleet solutions. 500+ electric vehicles, 30M+ zero-emission kilometers, transforming last-mile logistics across North India.">
+    
+    <style>
+        :root {
+            --primary: #161818;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #0f172a;
+            --accent: #8b5cf6;
+            --orange: #f97316;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            
+            --font-heading: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-white);
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            box-shadow: var(--shadow-lg);
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            letter-spacing: -1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-nav {
+            padding: 0.75rem 1.75rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-nav::after {
+            display: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 30%, #ffffff 100%);
+            padding: 9rem 2rem 5rem;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--primary);
+            border-radius: 30px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(5, 150, 105, 0.2);
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            font-family: var(--font-heading);
+            letter-spacing: -3px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content .tagline {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.25rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.125rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(5, 150, 105, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--text);
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-number {
+            font-size: 3.25rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+            font-family: var(--font-heading);
+        }
+        
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        /* Counter Animation */
+        .counting {
+            display: inline-block;
+        }
+        
+        /* Impact Bar */
+        .impact-bar {
+            background: var(--secondary);
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--orange), var(--primary));
+        }
+        
+        .impact-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .impact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .impact-icon {
+            font-size: 2.5rem;
+        }
+        
+        .impact-text {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+        
+        /* Why Choose Section */
+        .why-choose-section {
+            padding: 7rem 2rem;
+            background: var(--bg-white);
+        }
+        
+        .why-choose-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: 0.625rem 1.25rem;
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--primary);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-family: var(--font-heading);
+            letter-spacing: -2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.375rem;
+            color: var(--text-light);
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.15));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            margin-bottom: 1.75rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.625rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--secondary);
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* Solutions Section */
+        .solutions-section {
+            padding: 7rem 2rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+        }
+        
+        .solutions-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .solution-card {
+            background: var(--bg-white);
+            padding: 3.5rem;
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .solution-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(5, 150, 105, 0.1);
+            line-height: 1;
+        }
+        
+        .solution-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .solution-card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--secondary);
+        }
+        
+        .solution-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+        
+        .solution-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+            font-size: 1.05rem;
+        }
+        
+        .solution-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Carbon Calculator Section */
+        .carbon-calculator-section {
+            padding: 7rem 2rem;
+            background: var(--secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carbon-calculator-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .carbon-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .carbon-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .carbon-header h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+        
+        .carbon-header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+        
+        .carbon-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+        
+        .carbon-stat {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .carbon-stat:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+        
+        .carbon-stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .carbon-stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-light);
+            margin-bottom: 0.75rem;
+        }
+        
+        .carbon-stat-label {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 7rem 2rem;
+            background: var(--bg-light);
+        }
+        
+        .testimonials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            font-size: 6rem;
+            color: rgba(5, 150, 105, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .testimonial-text {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .author-info h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Clients Section */
+        .clients-section {
+            padding: 5rem 2rem;
+            background: var(--bg-white);
+        }
+        
+        .clients-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .clients-header {
+            margin-bottom: 3rem;
+        }
+        
+        .clients-header h3 {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .client-logo {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-light);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .client-logo:hover {
+            background: var(--bg-white);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 7rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -25%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-container h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+            letter-spacing: -1px;
+        }
+        
+        .cta-container p {
+            font-size: 1.375rem;
+            opacity: 0.95;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-white:hover {
+            background: var(--bg-light);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 5rem 2rem 2.5rem;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .footer-brand h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-light);
+            margin-bottom: 1.25rem;
+        }
+        
+        .footer-brand p {
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.25rem;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-section h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            opacity: 0.75;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.975rem;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.75;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 26px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.75rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2.5rem 2rem;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-120%);
+                opacity: 0;
+                transition: all 0.4s;
+                gap: 2rem;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .hero {
+                padding: 7rem 1.5rem 4rem;
+            }
+            
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.25rem;
+                letter-spacing: -1px;
+                line-height: 1.2;
+            }
+            
+            .hero-content .tagline {
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 2rem;
+                padding: 0 1rem;
+            }
+            
+            .hero-content .tagline br {
+                display: none;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                gap: 1rem;
+                margin-bottom: 3rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .hero-stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .hero-stats {
+                gap: 2.5rem;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+            
+            .carbon-header h2,
+            .cta-container h2 {
+                font-size: 2.5rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+        
+        /* Extra Small Mobile Devices */
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+                letter-spacing: -0.5px;
+            }
+            
+            .hero-content .tagline {
+                font-size: 0.9rem;
+                padding: 0 0.5rem;
+            }
+            
+            .hero-badge {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .hero-stat-number {
+                font-size: 2.25rem;
+            }
+            
+            .hero-stat-label {
+                font-size: 0.75rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-card, .solution-card, .testimonial-card {
+                padding: 2rem;
+            }
+        }
+        
+        /* Delivery Animation Section */
+        .delivery-animation-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, var(--bg-white) 0%, #f0fdf4 100%);
+            overflow: hidden;
+        }
+
+        .delivery-animation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .delivery-illustration {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+        }
+
+        /* Vehicle Animation */
+        .ev-vehicle {
+            transform-origin: center;
+            animation: deliveryJourney 8s ease-in-out infinite;
+        }
+
+        @keyframes deliveryJourney {
+            0% {
+                transform: translate(150px, 265px) scale(0.8);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            10% {
+                transform: translate(300px, 265px) scale(1);
+            }
+            30% {
+                transform: translate(600px, 250px) scale(1);
+            }
+            50% {
+                transform: translate(900px, 265px) scale(1);
+            }
+            70% {
+                transform: translate(1050px, 275px) scale(0.8);
+            }
+            75% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0;
+            }
+            100% {
+                transform: translate(1050px, 275px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Hub Pulse Animation */
+        .hub-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                r: 5;
+                opacity: 1;
+            }
+            50% {
+                r: 8;
+                opacity: 0.5;
+            }
+        }
+
+        /* Origin Boxes Fade Out */
+        .boxes-origin {
+            animation: fadeOut 8s ease-in-out infinite;
+        }
+
+        @keyframes fadeOut {
+            0%, 20% {
+                opacity: 1;
+            }
+            30%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* Destination Boxes Fade In */
+        .boxes-destination {
+            animation: fadeIn 8s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            0%, 60% {
+                opacity: 0;
+            }
+            70%, 100% {
+                opacity: 1;
+            }
+        }
+
+        /* Progress Dots Animation */
+        .progress-dots circle {
+            animation: dotProgress 8s ease-in-out infinite;
+        }
+
+        .progress-dots circle:nth-child(1) {
+            animation-delay: 1s;
+        }
+
+        .progress-dots circle:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .progress-dots circle:nth-child(3) {
+            animation-delay: 3s;
+        }
+
+        .progress-dots circle:nth-child(4) {
+            animation-delay: 4s;
+        }
+
+        .progress-dots circle:nth-child(5) {
+            animation-delay: 5s;
+        }
+
+        @keyframes dotProgress {
+            0%, 10% {
+                opacity: 0.3;
+                r: 4;
+            }
+            15% {
+                opacity: 1;
+                r: 6;
+            }
+            20%, 100% {
+                opacity: 0.3;
+                r: 4;
+            }
+        }
+
+        /* Road Animation */
+        .delivery-road {
+            stroke-dashoffset: 0;
+            animation: roadDash 2s linear infinite;
+        }
+
+        @keyframes roadDash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ewego</a>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact" class="btn-nav">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">🌱 Building ESG-Focused EV Fleet Solutions</div>
+            
+            <div class="hero-content">
+                <h1>
+                    Empowering <span class="highlight">Sustainable Transportation</span>
+                </h1>
+                <p class="tagline">
+                    More than just transportation — a complete EV ecosystem.<br>
+                    Decarbonizing logistics with zero-emission excellence.
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        Partner With Us
+                        <span>→</span>
+                    </a>
+                    <a href="#solutions" class="btn btn-secondary">
+                        Explore Our Solutions
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number"><span class="counting" data-target="30000000">0</span>+</div>
+                    <div class="hero-stat-label">Zero-Emission Kilometers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number"><span class="counting" data-target="30000">0</span>+</div>
+                    <div class="hero-stat-label">Daily Deliveries</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number"><span class="counting" data-target="907">0</span></div>
+                    <div class="hero-stat-label">Tonnes CO₂ Avoided</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Impact Bar -->
+    <div class="impact-bar">
+        <div class="impact-container">
+            <div class="impact-item">
+                <span class="impact-icon">✓</span>
+                <span class="impact-text">Zero Downtime Guarantee</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-icon">🌍</span>
+                <span class="impact-text">Carbon Neutral Operations</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-icon">🔋</span>
+                <span class="impact-text">100% Electric Fleet</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-icon">📊</span>
+                <span class="impact-text">AI-Powered Analytics</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Animated Delivery Illustration -->
+    <section class="delivery-animation-section">
+        <div class="delivery-animation-container">
+            <svg class="delivery-illustration" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background -->
+                <defs>
+                    <linearGradient id="roadGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#e5e7eb;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#d1d5db;stop-opacity:1" />
+                    </linearGradient>
+                    
+                    <filter id="shadow">
+                        <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.15"/>
+                    </filter>
+                </defs>
+                
+                <!-- Road/Path -->
+                <path class="delivery-road" d="M 150 280 Q 600 250 1050 280" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10,10" opacity="0.3"/>
+                
+                <!-- Origin Hub -->
+                <g class="origin-hub">
+                    <rect x="50" y="180" width="200" height="140" rx="10" fill="#059669" opacity="0.1"/>
+                    <rect x="70" y="200" width="160" height="100" rx="8" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+                    <rect x="90" y="220" width="40" height="40" fill="#10b981" opacity="0.3"/>
+                    <rect x="150" y="220" width="40" height="40" fill="#10b981" opacity="0.3"/>
+                    <rect x="90" y="250" width="120" height="10" fill="#059669" opacity="0.5"/>
+                    <text x="150" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669" text-anchor="middle">Origin Hub</text>
+                    <circle class="hub-pulse" cx="150" cy="240" r="5" fill="#10b981"/>
+                </g>
+                
+                <!-- Destination Hub -->
+                <g class="destination-hub">
+                    <rect x="950" y="180" width="200" height="140" rx="10" fill="#059669" opacity="0.1"/>
+                    <rect x="970" y="200" width="160" height="100" rx="8" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+                    <rect x="990" y="220" width="40" height="40" fill="#10b981" opacity="0.3"/>
+                    <rect x="1050" y="220" width="40" height="40" fill="#10b981" opacity="0.3"/>
+                    <rect x="990" y="250" width="120" height="10" fill="#059669" opacity="0.5"/>
+                    <text x="1050" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#059669" text-anchor="middle">Destination Hub</text>
+                    <circle class="hub-pulse" cx="1050" cy="240" r="5" fill="#10b981"/>
+                </g>
+                
+                <!-- Delivery Boxes (at origin) -->
+                <g class="boxes-origin">
+                    <rect x="110" y="155" width="25" height="25" rx="2" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+                    <line x1="110" y1="167.5" x2="135" y2="167.5" stroke="#ea580c" stroke-width="2"/>
+                    <line x1="122.5" y1="155" x2="122.5" y2="180" stroke="#ea580c" stroke-width="2"/>
+                    
+                    <rect x="145" y="160" width="20" height="20" rx="2" fill="#10b981" stroke="#059669" stroke-width="2"/>
+                    <line x1="145" y1="170" x2="165" y2="170" stroke="#059669" stroke-width="2"/>
+                    <line x1="155" y1="160" x2="155" y2="180" stroke="#059669" stroke-width="2"/>
+                </g>
+                
+                <!-- EV Vehicle -->
+                <g class="ev-vehicle">
+                    <!-- Vehicle Body -->
+                    <rect x="-30" y="-20" width="60" height="35" rx="4" fill="#10b981"/>
+                    <rect x="-25" y="-15" width="50" height="20" rx="3" fill="#ffffff" opacity="0.3"/>
+                    
+                    <!-- Cargo Box -->
+                    <rect x="-35" y="-18" width="25" height="30" rx="2" fill="#059669"/>
+                    <line x1="-35" y1="-3" x2="-10" y2="-3" stroke="#047857" stroke-width="1.5"/>
+                    
+                    <!-- Wheels -->
+                    <circle cx="-15" cy="18" r="6" fill="#1f2937"/>
+                    <circle cx="-15" cy="18" r="3" fill="#6b7280"/>
+                    <circle cx="15" cy="18" r="6" fill="#1f2937"/>
+                    <circle cx="15" cy="18" r="3" fill="#6b7280"/>
+                    
+                    <!-- Lightning Bolt (EV symbol) -->
+                    <path d="M 5 -8 L 0 0 L 3 0 L -2 8 L 3 2 L 0 2 Z" fill="#fbbf24"/>
+                    
+                    <!-- Package in vehicle -->
+                    <rect x="-30" y="-12" width="15" height="15" rx="1" fill="#f97316" opacity="0.8"/>
+                </g>
+                
+                <!-- Delivery Boxes (at destination) -->
+                <g class="boxes-destination" opacity="0">
+                    <rect x="1010" y="155" width="25" height="25" rx="2" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+                    <line x1="1010" y1="167.5" x2="1035" y2="167.5" stroke="#ea580c" stroke-width="2"/>
+                    <line x1="1022.5" y1="155" x2="1022.5" y2="180" stroke="#ea580c" stroke-width="2"/>
+                    
+                    <rect x="1045" y="160" width="20" height="20" rx="2" fill="#10b981" stroke="#059669" stroke-width="2"/>
+                    <line x1="1045" y1="170" x2="1065" y2="170" stroke="#059669" stroke-width="2"/>
+                    <line x1="1055" y1="160" x2="1055" y2="180" stroke="#059669" stroke-width="2"/>
+                </g>
+                
+                <!-- Progress Indicators -->
+                <g class="progress-dots">
+                    <circle cx="300" cy="265" r="4" fill="#10b981" opacity="0.3"/>
+                    <circle cx="450" cy="255" r="4" fill="#10b981" opacity="0.3"/>
+                    <circle cx="600" cy="250" r="4" fill="#10b981" opacity="0.3"/>
+                    <circle cx="750" cy="255" r="4" fill="#10b981" opacity="0.3"/>
+                    <circle cx="900" cy="265" r="4" fill="#10b981" opacity="0.3"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Why Choose Section -->
+    <section class="why-choose-section" id="why-choose">
+        <div class="why-choose-container">
+            <div class="section-header">
+                <span class="section-tag">India's First EV Logistics Powerhouse</span>
+                <h2 class="section-title">Why Do We Exist?</h2>
+                <p class="section-subtitle">
+                    We exist to reimagine the way goods are moved! Building sustainable supply chains 
+                    that minimize environmental impact while maximizing operational efficiency.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Zero Downtime</h3>
+                    <p>
+                        Data-driven insights and cutting-edge technology for enhanced uptime, 
+                        reliability and smoother logistics operations with 99.5% fleet availability.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Delivery Tracking</h3>
+                    <p>
+                        Real-time GPS tracking, automated alerts, and enroute assistance. 
+                        Complete visibility into every delivery with our advanced telematics platform.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>24/7 Client Support</h3>
+                    <p>
+                        Dedicated support team available round-the-clock. Continuous assistance 
+                        and insightful analytics to keep you in control of your operations.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Zero Asset Cost</h3>
+                    <p>
+                        No upfront investment required. Pay-per-use model with managed EV 
+                        leasing solutions for cost-effective green mobility transformation.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>Charging Stations</h3>
+                    <p>
+                        Network of strategically placed charging and battery swapping stations. 
+                        Bundled with parking facility, service, and preventive maintenance.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI & IoT Enabled</h3>
+                    <p>
+                        Fleet management powered by artificial intelligence and IoT sensors. 
+                        Route optimization and predictive analytics for maximum efficiency.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solutions Section -->
+    <section class="solutions-section" id="solutions">
+        <div class="solutions-container">
+            <div class="section-header">
+                <span class="section-tag">Complete EV Ecosystem</span>
+                <h2 class="section-title">Comprehensive Fleet Solutions</h2>
+                <p class="section-subtitle">
+                    Seamless integration of electric vehicles, advanced telematics, and range of 
+                    support services streamlined to your operations.
+                </p>
+            </div>
+            
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <span class="solution-number">01</span>
+                    <div class="solution-icon">🚛</div>
+                    <h3>Smart Electric Vehicles</h3>
+                    <p>
+                        Best-in-class cargo EVs from leading OEMs with proven load capacity, 
+                        100+ km range, and safety features matched to your requirements. From 
+                        cargo bikes to last-mile vans.
+                    </p>
+                    <a href="#" class="solution-link">
+                        Explore Fleet
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="solution-card">
+                    <span class="solution-number">02</span>
+                    <div class="solution-icon">👔</div>
+                    <h3>Reliable EV Drivers</h3>
+                    <p>
+                        Rigorous driver screening and training. All driver partners undergo 
+                        technical and behavioral assessment, mandatory background verification, 
+                        and periodic training.
+                    </p>
+                    <a href="#" class="solution-link">
+                        Partner Program
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="solution-card">
+                    <span class="solution-number">03</span>
+                    <div class="solution-icon">❄️</div>
+                    <h3>Temperature-Controlled Delivery</h3>
+                    <p>
+                        Transform last-mile pharma, seafood, dairy, and FMCG delivery with our 
+                        smart electric refrigerated vehicles for temperature-sensitive goods.
+                    </p>
+                    <a href="#" class="solution-link">
+                        Cold Chain Solutions
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="solution-card">
+                    <span class="solution-number">04</span>
+                    <div class="solution-icon">📦</div>
+                    <h3>Micro Storage Facilities</h3>
+                    <p>
+                        Strategically placed micro storage facilities to reduce carbon footprint. 
+                        Efficient warehousing and distribution network across Delhi NCR & Jaipur.
+                    </p>
+                    <a href="#" class="solution-link">
+                        View Locations
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="solution-card">
+                    <span class="solution-number">05</span>
+                    <div class="solution-icon">📊</div>
+                    <h3>Technology & Analytics</h3>
+                    <p>
+                        Advanced infomatics platform with AI and IoT-enabled fleet management. 
+                        Real-time dashboards, route optimization, and predictive maintenance.
+                    </p>
+                    <a href="#" class="solution-link">
+                        Platform Overview
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="solution-card">
+                    <span class="solution-number">06</span>
+                    <div class="solution-icon">🔔</div>
+                    <h3>Automated Alerts & Support</h3>
+                    <p>
+                        Telematics-enabled vehicles configured to alert control tower using our 
+                        fleet management system for prompt remedial measures and enroute assistance.
+                    </p>
+                    <a href="#" class="solution-link">
+                        Support System
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Carbon Calculator Section -->
+    <section class="carbon-calculator-section" id="impact">
+        <div class="carbon-container">
+            <div class="carbon-header">
+                <h2>Reduce Your Carbon, Increase Your Impact</h2>
+                <p>Our commitment to sustainability goes beyond words — here's our measurable environmental impact</p>
+            </div>
+            
+            <div class="carbon-stats">
+                <div class="carbon-stat">
+                    <div class="carbon-stat-icon">🌱</div>
+                    <div class="carbon-stat-number">1.8M kg</div>
+                    <div class="carbon-stat-label">CO₂ Emissions Eliminated Annually</div>
+                </div>
+                
+                <div class="carbon-stat">
+                    <div class="carbon-stat-icon">🛣️</div>
+                    <div class="carbon-stat-number">30M+</div>
+                    <div class="carbon-stat-label">Zero-Emission Kilometers Traveled</div>
+                </div>
+                
+                <div class="carbon-stat">
+                    <div class="carbon-stat-icon">⚡</div>
+                    <div class="carbon-stat-number">100%</div>
+                    <div class="carbon-stat-label">Electric Fleet Operations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <span class="section-tag">What They Say</span>
+                <h2 class="section-title">Trusted Partnerships</h2>
+                <p class="section-subtitle">
+                    Hear from industry leaders who have transformed their logistics with Ewego's sustainable solutions.
+                </p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        At Amazon India, we are determined to build a supply chain that minimizes 
+                        environmental impact. Ewego's comprehensive EV solutions have been instrumental 
+                        in achieving our sustainability goals while maintaining operational excellence.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div class="author-info">
+                            <h4>Abhinav Singh</h4>
+                            <p>Vice President, Amazon India</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        Ewego's response to any challenge truly sets them apart. Their extensive 
+                        fleet management system and reliable driver network have significantly improved 
+                        our delivery efficiency while reducing our carbon footprint.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>Abhishek Kesh</h4>
+                            <p>Senior Director, Delhivery</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        Our commitment to sustainable growth aligns perfectly with Ewego's vision. 
+                        The seamless integration of their EV fleet into our operations has been 
+                        remarkable, delivering both environmental and economic benefits.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div class="author-info">
+                            <h4>Arun Shetty</h4>
+                            <p>Head of Operations, StarQuik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Clients Section -->
+    <section class="clients-section">
+        <div class="clients-container">
+            <div class="clients-header">
+                <h3>Trusted by Industry Leaders</h3>
+            </div>
+            
+            <div class="clients-grid">
+                <div class="client-logo">Amazon</div>
+                <div class="client-logo">Flipkart</div>
+                <div class="client-logo">Delhivery</div>
+                <div class="client-logo">BigBasket</div>
+                <div class="client-logo">Zomato</div>
+                <div class="client-logo">Swiggy</div>
+                <div class="client-logo">Porter</div>
+                <div class="client-logo">Shadowfax</div>
+                <div class="client-logo">StarQuik</div>
+                <div class="client-logo">Myntra</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-container">
+            <h2>Ready to Decarbonize Your Logistics?</h2>
+            <p>
+                Join 500+ businesses already delivering sustainably. Let's build your 
+                zero-emission supply chain together and achieve your ESG goals.
+            </p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-white">
+                    Schedule Consultation
+                    <span>→</span>
+                </a>
+                <a href="#" class="btn btn-outline">
+                    Download Brochure
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ewego</h3>
+                    <p>
+                        Building ESG-focused EV Fleet as a Service technology platform for 
+                        efficient, affordable and clean freight transport. Empowering sustainable 
+                        transportation across Delhi NCR & Jaipur.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#solutions">Smart EVs</a></li>
+                        <li><a href="#solutions">Reliable Drivers</a></li>
+                        <li><a href="#solutions">Cold Chain</a></li>
+                        <li><a href="#solutions">Micro Storage</a></li>
+                        <li><a href="#solutions">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#news">News & Stories</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#driver-partner">Become a Driver</a></li>
+                        <li><a href="#support">Support Center</a></li>
+                        <li><a href="#api">API Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ewego Green Logistics Pvt. Ltd. All rights reserved.</p>
+                <div>
+                    <a href="#privacy" style="margin-right: 2rem; color: white; opacity: 0.75; text-decoration: none;">Privacy Policy</a>
+                    <a href="#terms" style="color: white; opacity: 0.75; text-decoration: none;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    const navbar = document.querySelector('.navbar');
+                    const navbarHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Counter animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+        
+        // Intersection Observer for counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    entry.target.classList.add('counted');
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.counting').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.feature-card, .solution-card, .testimonial-card, .client-logo').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+    
+</body>
+</html>

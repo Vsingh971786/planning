@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Get Started with Ewego</title>
+    <meta name="description" content="Schedule a consultation with Ewego's EV logistics experts. Explore career opportunities, request support, or partner with India's leading sustainable transportation company.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ewego</a>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="contact.html" class="btn-nav active">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <span>Contact</span>
+            </div>
+            <h1>Let's Build a Greener Future Together</h1>
+            <p>Get in touch with our team to discuss how Ewego can transform your logistics operations.</p>
+        </div>
+    </section>
+    
+    <!-- Contact Options -->
+    <section class="contact-options-section">
+        <div class="contact-options-container">
+            <div class="contact-option-card">
+                <div class="contact-option-icon">💼</div>
+                <h3>Enterprise Solutions</h3>
+                <p>Discuss custom EV fleet solutions for your business</p>
+                <a href="#enterprise-form" class="contact-option-link">Schedule Consultation →</a>
+            </div>
+            
+            <div class="contact-option-card">
+                <div class="contact-option-icon">🚗</div>
+                <h3>Driver Partnership</h3>
+                <p>Join our network of professional EV drivers</p>
+                <a href="#driver-form" class="contact-option-link">Become a Partner →</a>
+            </div>
+            
+            <div class="contact-option-card">
+                <div class="contact-option-icon">🤝</div>
+                <h3>Career Opportunities</h3>
+                <p>Explore openings and join our growing team</p>
+                <a href="#careers" class="contact-option-link">View Openings →</a>
+            </div>
+            
+            <div class="contact-option-card">
+                <div class="contact-option-icon">💡</div>
+                <h3>Support Center</h3>
+                <p>Get help with existing services and operations</p>
+                <a href="#support" class="contact-option-link">Get Support →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form -->
+    <section class="contact-form-section" id="enterprise-form">
+        <div class="contact-form-container">
+            <div class="form-content">
+                <div class="form-header">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2>Schedule Your Consultation</h2>
+                    <p>Fill out the form below and our team will reach out within 24 hours</p>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Business Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company Name *</label>
+                        <input type="text" id="company" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="industry">Industry</label>
+                            <select id="industry">
+                                <option value="">Select Industry</option>
+                                <option value="ecommerce">E-Commerce</option>
+                                <option value="fmcg">FMCG</option>
+                                <option value="pharma">Pharma & Healthcare</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="retail">Retail</option>
+                                <option value="logistics">3PL/Logistics</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fleetSize">Expected Fleet Size</label>
+                            <select id="fleetSize">
+                                <option value="">Select Range</option>
+                                <option value="1-10">1-10 vehicles</option>
+                                <option value="11-50">11-50 vehicles</option>
+                                <option value="51-100">51-100 vehicles</option>
+                                <option value="100+">100+ vehicles</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Tell us about your requirements</label>
+                        <textarea id="message" rows="5" placeholder="Share details about your logistics needs, delivery volumes, coverage areas, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="newsletter">
+                            <span>Send me updates about Ewego's products and services</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Submit Inquiry
+                        <span>→</span>
+                    </button>
+                    
+                    <p class="form-note">
+                        By submitting this form, you agree to our 
+                        <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.
+                    </p>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-info-card">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-detail">
+                        <strong>📍 Head Office</strong>
+                        <p>Ewego Green Logistics Pvt. Ltd.<br>
+                        Sector 18, Gurugram<br>
+                        Haryana 122015, India</p>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <strong>📞 Phone</strong>
+                        <p>+91 124 4567890<br>
+                        +91 98765 43210</p>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <strong>✉️ Email</strong>
+                        <p>sales@ewego.in<br>
+                        support@ewego.in</p>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <strong>🕐 Business Hours</strong>
+                        <p>Monday - Saturday: 9:00 AM - 6:00 PM<br>
+                        Sunday: Closed</p>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘 Facebook</a>
+                        <a href="#" class="social-icon">𝕏 Twitter</a>
+                        <a href="#" class="social-icon">💼 LinkedIn</a>
+                        <a href="#" class="social-icon">📸 Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Driver Partnership -->
+    <section class="driver-section" id="driver-form">
+        <div class="driver-container">
+            <div class="section-header">
+                <span class="section-tag">Join Our Network</span>
+                <h2 class="section-title">Become a Driver Partner</h2>
+                <p class="section-subtitle">
+                    Drive the future of sustainable logistics. Earn well, work flexibly, and be part 
+                    of India's green transportation revolution.
+                </p>
+            </div>
+            
+            <div class="driver-benefits">
+                <div class="driver-benefit">
+                    <span class="benefit-icon">💰</span>
+                    <h4>Competitive Earnings</h4>
+                    <p>Fair wages with performance incentives</p>
+                </div>
+                
+                <div class="driver-benefit">
+                    <span class="benefit-icon">🎓</span>
+                    <h4>Free Training</h4>
+                    <p>Comprehensive EV driving & safety programs</p>
+                </div>
+                
+                <div class="driver-benefit">
+                    <span class="benefit-icon">🏥</span>
+                    <h4>Health Insurance</h4>
+                    <p>Medical coverage for you and your family</p>
+                </div>
+                
+                <div class="driver-benefit">
+                    <span class="benefit-icon">📱</span>
+                    <h4>Smart Technology</h4>
+                    <p>Easy-to-use driver app with support</p>
+                </div>
+            </div>
+            
+            <div class="driver-cta">
+                <a href="#" class="btn btn-primary btn-large">Apply Now →</a>
+                <p>Requirements: Valid driving license, smartphone, age 21-55</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Careers -->
+    <section class="careers-section" id="careers">
+        <div class="careers-container">
+            <div class="section-header">
+                <span class="section-tag">Join Our Team</span>
+                <h2 class="section-title">Career Opportunities</h2>
+                <p class="section-subtitle">
+                    Be part of a mission-driven team building the future of sustainable transportation.
+                </p>
+            </div>
+            
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Fleet Manager</h3>
+                        <span class="job-location">📍 Gurugram</span>
+                    </div>
+                    <p class="job-type">Full-time • Operations</p>
+                    <p class="job-description">
+                        Manage day-to-day fleet operations, optimize routes, and ensure 
+                        high service quality across our EV network.
+                    </p>
+                    <a href="#" class="job-link">View Details →</a>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Software Engineer</h3>
+                        <span class="job-location">📍 Remote</span>
+                    </div>
+                    <p class="job-type">Full-time • Technology</p>
+                    <p class="job-description">
+                        Build and scale our fleet management platform using modern web 
+                        technologies and cloud infrastructure.
+                    </p>
+                    <a href="#" class="job-link">View Details →</a>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Business Development Manager</h3>
+                        <span class="job-location">📍 Delhi NCR</span>
+                    </div>
+                    <p class="job-type">Full-time • Sales</p>
+                    <p class="job-description">
+                        Drive enterprise partnerships and expand our client base in the 
+                        e-commerce and logistics sectors.
+                    </p>
+                    <a href="#" class="job-link">View Details →</a>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>Sustainability Analyst</h3>
+                        <span class="job-location">📍 Gurugram</span>
+                    </div>
+                    <p class="job-type">Full-time • ESG</p>
+                    <p class="job-description">
+                        Track and report on environmental impact, develop sustainability 
+                        initiatives, and ensure ESG compliance.
+                    </p>
+                    <a href="#" class="job-link">View Details →</a>
+                </div>
+            </div>
+            
+            <div class="careers-cta">
+                <p>Don't see a role that fits? Send us your resume anyway!</p>
+                <a href="mailto:careers@ewego.in" class="btn btn-secondary">careers@ewego.in</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Support -->
+    <section class="support-section" id="support">
+        <div class="support-container">
+            <div class="section-header">
+                <span class="section-tag">We're Here to Help</span>
+                <h2 class="section-title">Support Center</h2>
+            </div>
+            
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3>📞 Call Us</h3>
+                    <p>24/7 Support Hotline</p>
+                    <a href="tel:+911244567890" class="support-link">+91 124 4567890</a>
+                </div>
+                
+                <div class="support-card">
+                    <h3>✉️ Email Support</h3>
+                    <p>Response within 4 hours</p>
+                    <a href="mailto:support@ewego.in" class="support-link">support@ewego.in</a>
+                </div>
+                
+                <div class="support-card">
+                    <h3>💬 Live Chat</h3>
+                    <p>Instant assistance</p>
+                    <a href="#" class="support-link">Start Chat →</a>
+                </div>
+                
+                <div class="support-card">
+                    <h3>📚 Help Center</h3>
+                    <p>FAQs & Guides</p>
+                    <a href="#" class="support-link">Browse Articles →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ewego</h3>
+                    <p>
+                        Building ESG-focused EV Fleet as a Service technology platform for 
+                        efficient, affordable and clean freight transport.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="solutions.html">Solutions</a></li>
+                        <li><a href="impact.html">Impact</a></li>
+                        <li><a href="testimonials.html">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul class="footer-links">
+                        <li><a href="solutions.html#smart-evs">Smart EVs</a></li>
+                        <li><a href="solutions.html#drivers">Reliable Drivers</a></li>
+                        <li><a href="solutions.html#cold-chain">Cold Chain</a></li>
+                        <li><a href="solutions.html#storage">Micro Storage</a></li>
+                        <li><a href="solutions.html#analytics">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Get in Touch</a></li>
+                        <li><a href="contact.html#careers">Careers</a></li>
+                        <li><a href="contact.html#support">Support</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ewego Green Logistics Pvt. Ltd. All rights reserved.</p>
+                <div>
+                    <a href="#" style="margin-right: 2rem; color: white; opacity: 0.75; text-decoration: none;">Privacy</a>
+                    <a href="#" style="color: white; opacity: 0.75; text-decoration: none;">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Contact Form Handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! Our team will contact you within 24 hours.');
+            this.reset();
+        });
+    </script>
+    
+</body>
+</html>

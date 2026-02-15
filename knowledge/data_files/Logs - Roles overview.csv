@@ -1,0 +1,10 @@
+Driver,Driving the EV vehichle.
+TL,"Assigning Driver, Vehicle Assiging, Vendor vehichle managment, Maintanin Vehicle ( Servicing, Charging, ) Reporting issues (if any), Submitting challan and toll slips , Reporting to respected Area manager "
+Area Manager,"Collect the report from the TLs and submitting the report to Operation Manager, Resolving TLs issue and update the respected sheets."
+Operation Manager,"Collecting Reports from Area manager and reolve the issues if any, assure the unintrupted client servicing ."
+,
+Client,"Client provide us two locations , first is pickup location and the rest is sub location or drop location which can be multiple but locations must be confirm during client onboarding process."
+Vehicle,"We have 100 EV Loader three wheeler, from two to three brands , EUler ,OEV and ATLgreen. Vehicle must be park at our registered parking at night and charging is also available in parking. TL is responseble for maitaining daily charging and servicing and assigning the vehicle to registered driver according to job and situation. "
+Vendor,Vendor provide us the vehicle with driver on pre-decided location with monthly charge according to number of vehicle.
+,
+Service we Provide,"We provide the EV Loader service to clients where pickup location and drop location is decided during client onboarding with one condition constant one vehicle for 12hours per day or up 3000 km per month. We have 100 company owed vehicle and 94 driver on company pay role per month. Drivers are assigned to TLs according to there nearest location and TLs assigned the vehicle to Drivers and the pickup and drop location according to daily clients need. We use  Vendors when the work load and client vehicle request increase. Vendors pickup and drop location are pre=decided during vendor onboarding process, TLs manage the vendor vehicle acording to clients request and nearest location respectedly."

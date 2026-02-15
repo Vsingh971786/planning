@@ -1,0 +1,46 @@
+vehicle_id,reg_no,model_oem,ownership_mode,status,size,insurance_renewal_date,rc_renewal_date,current_location_id
+1,DL-1C-A1234,Tata Ace,Company Owned,Running,Small,2026-03-15,2027-06-20,1
+2,DL-2C-B2345,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-05-20,2027-08-15,2
+3,DL-3C-C3456,Eicher Pro 1049,Company Owned,Running,Large,2026-07-10,2027-10-25,3
+4,DL-4C-A4567,Tata 407,Vendor Owned,Running,Medium,2026-02-18,2027-04-12,4
+5,DL-5C-B5678,Ashok Leyland Dost,Company Owned,Running,Small,2026-08-25,2027-12-30,5
+6,DL-6C-C6789,Mahindra Supro,Company Owned,Service,Small,2026-04-10,2027-07-15,6
+7,DL-7C-A7890,Tata Ace,Vendor Owned,Running,Small,2026-06-15,2027-09-20,7
+8,DL-8C-B8901,Eicher Pro 1049,Company Owned,Running,Large,2026-09-30,2028-01-15,8
+9,DL-1C-C9012,Tata 407,Company Owned,Running,Medium,2026-01-20,2027-03-25,9
+10,DL-2C-A0123,Mahindra Bolero Pickup,Vendor Owned,Running,Medium,2026-11-05,2027-11-30,10
+11,DL-3C-B1234,Ashok Leyland Dost,Company Owned,Accidental,Small,2026-03-28,2027-05-18,1
+12,DL-4C-C2345,Tata Ace,Company Owned,Running,Small,2026-05-12,2027-08-22,2
+13,DL-5C-A3456,Mahindra Supro,Vendor Owned,Running,Small,2026-07-22,2027-10-10,3
+14,DL-6C-B4567,Eicher Pro 1049,Company Owned,Running,Large,2026-02-05,2027-04-15,4
+15,DL-7C-C5678,Tata 407,Company Owned,Running,Medium,2026-08-18,2027-12-20,5
+16,DL-8C-A6789,Mahindra Bolero Pickup,Vendor Owned,Running,Medium,2026-04-25,2027-06-28,6
+17,DL-1C-B7890,Ashok Leyland Dost,Company Owned,Service,Small,2026-06-08,2027-09-12,7
+18,DL-2C-C8901,Tata Ace,Company Owned,Running,Small,2026-09-14,2028-01-08,8
+19,DL-3C-A9012,Eicher Pro 1049,Vendor Owned,Running,Large,2026-01-30,2027-03-18,9
+20,DL-4C-B0123,Tata 407,Company Owned,Running,Medium,2026-11-22,2027-11-15,10
+21,DL-5C-C1234,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-03-10,2027-05-25,1
+22,DL-6C-A2345,Ashok Leyland Dost,Vendor Owned,Running,Small,2026-05-28,2027-08-08,2
+23,DL-7C-B3456,Mahindra Supro,Company Owned,Running,Small,2026-07-15,2027-10-18,3
+24,DL-8C-C4567,Tata Ace,Company Owned,Service,Small,2026-02-22,2027-04-30,4
+25,DL-1C-A5678,Eicher Pro 1049,Vendor Owned,Running,Large,2026-08-05,2027-12-12,5
+26,DL-2C-B6789,Tata 407,Company Owned,Running,Medium,2026-04-18,2027-07-22,6
+27,DL-3C-C7890,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-06-25,2027-09-28,7
+28,DL-4C-A8901,Ashok Leyland Dost,Vendor Owned,Running,Small,2026-09-08,2028-01-22,8
+29,DL-5C-B9012,Mahindra Supro,Company Owned,Running,Small,2026-01-15,2027-03-10,9
+30,DL-6C-C0123,Tata Ace,Company Owned,Running,Small,2026-11-28,2027-11-20,10
+31,DL-7C-A1234,Eicher Pro 1049,Vendor Owned,Running,Large,2026-03-22,2027-05-12,1
+32,DL-8C-B2345,Tata 407,Company Owned,Running,Medium,2026-05-18,2027-08-18,2
+33,DL-1C-C3456,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-07-28,2027-10-22,3
+34,DL-2C-A4567,Ashok Leyland Dost,Vendor Owned,Running,Small,2026-02-12,2027-04-08,4
+35,DL-3C-B5678,Mahindra Supro,Company Owned,Running,Small,2026-08-22,2027-12-28,5
+36,DL-4C-C6789,Tata Ace,Company Owned,Accidental,Small,2026-04-08,2027-06-15,6
+37,DL-5C-A7890,Eicher Pro 1049,Vendor Owned,Running,Large,2026-06-18,2027-09-22,7
+38,DL-6C-B8901,Tata 407,Company Owned,Running,Medium,2026-09-22,2028-01-18,8
+39,DL-7C-C9012,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-01-28,2027-03-22,9
+40,DL-8C-A0123,Ashok Leyland Dost,Vendor Owned,Running,Small,2026-11-12,2027-11-08,10
+41,DL-1C-B1234,Mahindra Supro,Company Owned,Running,Small,2026-03-18,2027-05-28,1
+42,DL-2C-C2345,Tata Ace,Company Owned,Running,Small,2026-05-25,2027-08-12,2
+43,DL-3C-A3456,Eicher Pro 1049,Company Owned,Running,Large,2026-07-08,2027-10-28,3
+44,DL-4C-B4567,Tata 407,Company Owned,Running,Medium,2026-02-28,2027-04-22,4
+45,DL-5C-C5678,Mahindra Bolero Pickup,Company Owned,Running,Medium,2026-08-12,2027-12-08,5

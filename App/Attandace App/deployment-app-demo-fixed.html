@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Logistics - Deployment Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .navbar span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .stat-card.primary .value {
+            color: #667eea;
+        }
+
+        .stat-card.success .value {
+            color: #48bb78;
+        }
+
+        .stat-card.warning .value {
+            color: #ed8936;
+        }
+
+        .stat-card.danger .value {
+            color: #f56565;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        select {
+            padding: 0.625rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-completed {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .autocomplete-wrapper {
+            position: relative;
+        }
+
+        .autocomplete-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .autocomplete-dropdown.active {
+            display: block;
+        }
+
+        .autocomplete-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            border-bottom: 1px solid #f7fafc;
+        }
+
+        .autocomplete-item:hover,
+        .autocomplete-item.active {
+            background: #f7fafc;
+        }
+
+        .autocomplete-item.selected {
+            background: #e6f2ff;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            background: #f7fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .assignment-section {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .assignment-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .assignment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .assignment-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .assignment-info {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .assignment-info div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .assignment-info label {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-bottom: 0.25rem;
+        }
+
+        .assignment-info span {
+            font-size: 0.875rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .btn-remove {
+            background: #feb2b2;
+            color: #742a2a;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .btn-remove:hover {
+            background: #fc8181;
+        }
+
+        .new-deployment {
+            animation: highlight 2s ease;
+        }
+
+        @keyframes highlight {
+            0%, 100% { background: transparent; }
+            50% { background: #c6f6d5; }
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 999;
+        }
+
+        .keyboard-hint.show {
+            display: block;
+        }
+
+        .keyboard-hint h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .keyboard-hint p {
+            margin: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        kbd {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🚛 EV Logistics - Deployment Management</h1>
+        <span>Real-time tracking and management system</span>
+    </div>
+
+    <div class="container">
+        <!-- Stats Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <h3>Active Deployments</h3>
+                <div class="value" id="activeDeployments">12</div>
+            </div>
+            <div class="stat-card success">
+                <h3>Today's KMs</h3>
+                <div class="value" id="todayKms">1,245 km</div>
+            </div>
+            <div class="stat-card warning">
+                <h3>Vehicles Running</h3>
+                <div class="value" id="vehiclesRunning">18/25</div>
+            </div>
+            <div class="stat-card danger">
+                <h3>Pending Approvals</h3>
+                <div class="value">3</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="filter-group">
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select id="clientFilter">
+                    <option value="all">All Clients</option>
+                    <option value="amazon">Amazon Logistics</option>
+                    <option value="flipkart">Flipkart</option>
+                    <option value="delhivery">Delhivery</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="openModal()" id="createDeploymentBtn">+ Create Deployment <kbd style="background: rgba(255,255,255,0.2); padding: 0.125rem 0.375rem; border-radius: 3px; font-size: 0.75rem; margin-left: 0.5rem;">Ctrl+N</kbd></button>
+        </div>
+
+        <!-- Deployments Table -->
+        <div class="table-container">
+            <table id="deploymentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Driver</th>
+                        <th>Vehicle</th>
+                        <th>Client</th>
+                        <th>Team Lead</th>
+                        <th>KMs</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td>2026-02-02</td>
+                        <td>PRITHVI RAJ</td>
+                        <td>MH-01-AB-1234</td>
+                        <td>Amazon Logistics</td>
+                        <td>RAHUL YADAV</td>
+                        <td class="km-counter">0 km</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>2026-02-02</td>
+                        <td>DHARMEDRA</td>
+                        <td>DL-07-CD-5678</td>
+                        <td>Flipkart Supply Chain</td>
+                        <td>SOURAV-TL</td>
+                        <td class="km-counter">0 km</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td>2026-02-01</td>
+                        <td>RAHUL CHOUHAN</td>
+                        <td>UP-16-EF-9012</td>
+                        <td>Delhivery</td>
+                        <td>SAMAY SINGH</td>
+                        <td>187 km</td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Create Deployment Modal -->
+    <div class="modal" id="deploymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Create New Deployment</h2>
+            </div>
+            <form id="deploymentForm" onsubmit="submitDeployment(event)">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="deploymentDate">Date *</label>
+                            <input type="date" id="deploymentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="deploymentTime">Start Time *</label>
+                            <input type="time" id="deploymentTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client">Client *</label>
+                            <div class="autocomplete-wrapper">
+                                <input type="text" id="client" placeholder="Type to search..." autocomplete="off" required>
+                                <input type="hidden" id="clientValue">
+                                <div class="autocomplete-dropdown" id="clientDropdown"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="teamLead">Team Lead *</label>
+                            <div class="autocomplete-wrapper">
+                                <input type="text" id="teamLead" placeholder="Type to search..." autocomplete="off" required>
+                                <input type="hidden" id="teamLeadValue">
+                                <div class="autocomplete-dropdown" id="teamLeadDropdown"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="assignment-section">
+                        <h3>Driver & Vehicle Assignments</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="driver">Driver</label>
+                                <div class="autocomplete-wrapper">
+                                    <input type="text" id="driver" placeholder="Type to search..." autocomplete="off">
+                                    <input type="hidden" id="driverValue">
+                                    <div class="autocomplete-dropdown" id="driverDropdown"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle">Vehicle</label>
+                                <div class="autocomplete-wrapper">
+                                    <input type="text" id="vehicle" placeholder="Type to search..." autocomplete="off">
+                                    <input type="hidden" id="vehicleValue">
+                                    <div class="autocomplete-dropdown" id="vehicleDropdown"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addAssignment()" style="margin-top: 0.75rem; width: 100%;">+ Add Assignment <kbd style="background: rgba(0,0,0,0.2); padding: 0.125rem 0.375rem; border-radius: 3px; font-size: 0.75rem; margin-left: 0.5rem;">Ctrl+A</kbd></button>
+                        
+                        <div class="assignment-list" id="assignmentList"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Comments</label>
+                        <textarea id="comments" rows="3" placeholder="Any additional notes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel <kbd style="background: rgba(0,0,0,0.2); padding: 0.125rem 0.375rem; border-radius: 3px; font-size: 0.75rem; margin-left: 0.5rem;">Esc</kbd></button>
+                    <button type="submit" class="btn btn-primary" id="createBtn">Create All Deployments <kbd style="background: rgba(255,255,255,0.2); padding: 0.125rem 0.375rem; border-radius: 3px; font-size: 0.75rem; margin-left: 0.5rem;">Ctrl+Enter</kbd></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="keyboard-hint" id="keyboardHint">
+        <h4>⌨️ Keyboard Shortcuts</h4>
+        <p><kbd>Ctrl</kbd>+<kbd>N</kbd> - Create Deployment</p>
+        <p><kbd>Ctrl</kbd>+<kbd>A</kbd> - Add Assignment (in modal)</p>
+        <p><kbd>Ctrl</kbd>+<kbd>Enter</kbd> - Submit Form</p>
+        <p><kbd>Esc</kbd> - Close Modal</p>
+        <p><kbd>?</kbd> - Toggle This Help</p>
+    </div>
+
+    <script>
+        // Store assignments
+        let assignments = [];
+        let nextId = 4; // For demo purposes
+
+        // Set default date to today
+        document.getElementById('deploymentDate').valueAsDate = new Date();
+        document.getElementById('deploymentTime').value = new Date().toTimeString().slice(0,5);
+
+        // Data sources for autocomplete
+        const clients = [
+            { id: '1', name: 'Amazon Logistics' },
+            { id: '2', name: 'Flipkart Supply Chain' },
+            { id: '3', name: 'Delhivery' },
+            { id: '4', name: 'Blue Dart Express' },
+            { id: '5', name: 'Shadowfax' },
+            { id: '6', name: 'Ecom Express' },
+            { id: '7', name: 'XpressBees' },
+            { id: '8', name: 'Porter' }
+        ];
+
+        const teamLeads = [
+            { id: '5', name: 'PRITHVI RAJ' },
+            { id: '6', name: 'DHARMEDRA' },
+            { id: '7', name: 'RAHUL CHOUHAN' },
+            { id: '8', name: 'RAHUL YADAV' },
+            { id: '9', name: 'SOURAV-TL' },
+            { id: '10', name: 'SAMAY SINGH' }
+        ];
+
+        const drivers = [
+            { id: '1', name: 'PRITHVI RAJ' },
+            { id: '2', name: 'DHARMEDRA' },
+            { id: '3', name: 'RAHUL CHOUHAN' },
+            { id: '4', name: 'RAHUL YADAV' },
+            { id: '11', name: 'AMIT KUMAR' },
+            { id: '12', name: 'VIJAY SINGH' },
+            { id: '13', name: 'RAJESH KUMAR' },
+            { id: '14', name: 'SURESH KUMAR' },
+            { id: '15', name: 'MANOJ KUMAR' },
+            { id: '16', name: 'ANIL SHARMA' }
+        ];
+
+        const vehicles = [
+            { id: '1', name: 'MH-01-AB-1234' },
+            { id: '2', name: 'DL-07-CD-5678' },
+            { id: '3', name: 'UP-16-EF-9012' },
+            { id: '4', name: 'HR-26-GH-3456' },
+            { id: '5', name: 'RJ-14-IJ-7890' },
+            { id: '6', name: 'MP-09-KL-2345' },
+            { id: '7', name: 'GJ-01-MN-6789' },
+            { id: '8', name: 'KA-03-OP-0123' },
+            { id: '9', name: 'TN-09-QR-4567' },
+            { id: '10', name: 'AP-16-ST-8901' }
+        ];
+
+        // Setup Autocomplete Function
+        function setupAutocomplete(inputId, dropdownId, valueId, dataSource) {
+            const input = document.getElementById(inputId);
+            const dropdown = document.getElementById(dropdownId);
+            const hiddenValue = document.getElementById(valueId);
+            let activeIndex = -1;
+
+            input.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                hiddenValue.value = '';
+                
+                if (searchTerm === '') {
+                    dropdown.classList.remove('active');
+                    return;
+                }
+
+                const filtered = dataSource.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+
+                if (filtered.length === 0) {
+                    dropdown.classList.remove('active');
+                    return;
+                }
+
+                dropdown.innerHTML = filtered.map((item, index) => 
+                    `<div class="autocomplete-item" data-id="${item.id}" data-name="${item.name}" data-index="${index}">
+                        ${item.name}
+                    </div>`
+                ).join('');
+
+                dropdown.classList.add('active');
+                activeIndex = -1;
+
+                // Add click handlers
+                dropdown.querySelectorAll('.autocomplete-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        input.value = this.dataset.name;
+                        hiddenValue.value = this.dataset.id;
+                        dropdown.classList.remove('active');
+                    });
+                });
+            });
+
+            // Keyboard navigation
+            input.addEventListener('keydown', function(e) {
+                const items = dropdown.querySelectorAll('.autocomplete-item');
+                
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    activeIndex = Math.min(activeIndex + 1, items.length - 1);
+                    updateActiveItem(items);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    activeIndex = Math.max(activeIndex - 1, 0);
+                    updateActiveItem(items);
+                } else if (e.key === 'Enter' && activeIndex >= 0) {
+                    e.preventDefault();
+                    items[activeIndex].click();
+                } else if (e.key === 'Escape') {
+                    dropdown.classList.remove('active');
+                }
+            });
+
+            function updateActiveItem(items) {
+                items.forEach((item, index) => {
+                    item.classList.toggle('selected', index === activeIndex);
+                });
+                if (items[activeIndex]) {
+                    items[activeIndex].scrollIntoView({ block: 'nearest' });
+                }
+            }
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize autocomplete for all fields
+        setupAutocomplete('client', 'clientDropdown', 'clientValue', clients);
+        setupAutocomplete('teamLead', 'teamLeadDropdown', 'teamLeadValue', teamLeads);
+        setupAutocomplete('driver', 'driverDropdown', 'driverValue', drivers);
+        setupAutocomplete('vehicle', 'vehicleDropdown', 'vehicleValue', vehicles);
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('deploymentModal').classList.add('active');
+            assignments = [];
+            updateAssignmentsList();
+            // Focus first input
+            setTimeout(() => document.getElementById('deploymentDate').focus(), 100);
+        }
+
+        function closeModal() {
+            document.getElementById('deploymentModal').classList.remove('active');
+            document.getElementById('deploymentForm').reset();
+            assignments = [];
+            updateAssignmentsList();
+        }
+
+        // Close modal on outside click
+        document.getElementById('deploymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Add Assignment Function
+        function addAssignment() {
+            const driverInput = document.getElementById('driver');
+            const vehicleInput = document.getElementById('vehicle');
+            const driverValue = document.getElementById('driverValue').value;
+            const vehicleValue = document.getElementById('vehicleValue').value;
+
+            if (!driverInput.value || !vehicleInput.value || !driverValue || !vehicleValue) {
+                alert('Please select both driver and vehicle from the suggestions');
+                return;
+            }
+
+            // Check for duplicates
+            const isDuplicateDriver = assignments.some(a => a.driverId === driverValue);
+            const isDuplicateVehicle = assignments.some(a => a.vehicleId === vehicleValue);
+
+            if (isDuplicateDriver) {
+                alert('This driver is already assigned!');
+                return;
+            }
+
+            if (isDuplicateVehicle) {
+                alert('This vehicle is already assigned!');
+                return;
+            }
+
+            // Add assignment
+            const assignment = {
+                id: Date.now(),
+                driverId: driverValue,
+                driverName: driverInput.value,
+                vehicleId: vehicleValue,
+                vehicleName: vehicleInput.value
+            };
+
+            assignments.push(assignment);
+            updateAssignmentsList();
+
+            // Clear fields
+            driverInput.value = '';
+            vehicleInput.value = '';
+            document.getElementById('driverValue').value = '';
+            document.getElementById('vehicleValue').value = '';
+            driverInput.focus();
+        }
+
+        // Update Assignments List
+        function updateAssignmentsList() {
+            const container = document.getElementById('assignmentList');
+            
+            if (assignments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096; padding: 1rem;">No assignments added yet</p>';
+                return;
+            }
+
+            container.innerHTML = assignments.map(assignment => `
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <div>
+                            <label>Driver</label>
+                            <span>${assignment.driverName}</span>
+                        </div>
+                        <div>
+                            <label>Vehicle</label>
+                            <span>${assignment.vehicleName}</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeAssignment(${assignment.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        // Remove Assignment
+        function removeAssignment(id) {
+            assignments = assignments.filter(a => a.id !== id);
+            updateAssignmentsList();
+        }
+
+        // Submit Deployment Form
+        function submitDeployment(e) {
+            e.preventDefault();
+
+            if (assignments.length === 0) {
+                alert('Please add at least one driver-vehicle assignment');
+                return;
+            }
+
+            const date = document.getElementById('deploymentDate').value;
+            const time = document.getElementById('deploymentTime').value;
+            const clientValue = document.getElementById('clientValue').value;
+            const clientName = document.getElementById('client').value;
+            const teamLeadValue = document.getElementById('teamLeadValue').value;
+            const teamLeadName = document.getElementById('teamLead').value;
+            const comments = document.getElementById('comments').value;
+
+            // Add each assignment as a new deployment row
+            const tbody = document.getElementById('deploymentTable').querySelector('tbody');
+            
+            assignments.forEach(assignment => {
+                const row = tbody.insertRow(0);
+                row.className = 'new-deployment';
+                
+                row.innerHTML = `
+                    <td>#${String(nextId).padStart(3, '0')}</td>
+                    <td>${date}</td>
+                    <td>${assignment.driverName}</td>
+                    <td>${assignment.vehicleName}</td>
+                    <td>${clientName}</td>
+                    <td>${teamLeadName}</td>
+                    <td class="km-counter">0 km</td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                `;
+                
+                nextId++;
+            });
+
+            // Update stats
+            const activeCount = document.querySelectorAll('.status-active').length;
+            document.getElementById('activeDeployments').textContent = activeCount;
+
+            closeModal();
+            alert(`Successfully created ${assignments.length} deployment(s)!`);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+N - Open modal
+            if (e.ctrlKey && e.key === 'n') {
+                e.preventDefault();
+                openModal();
+            }
+
+            // Ctrl+A - Add assignment (only when modal is open and not focused on textarea/input)
+            if (e.ctrlKey && e.key === 'a' && document.getElementById('deploymentModal').classList.contains('active')) {
+                if (!e.target.matches('textarea, input')) {
+                    e.preventDefault();
+                    addAssignment();
+                }
+            }
+
+            // Ctrl+Enter - Submit form
+            if (e.ctrlKey && e.key === 'Enter' && document.getElementById('deploymentModal').classList.contains('active')) {
+                e.preventDefault();
+                document.getElementById('deploymentForm').dispatchEvent(new Event('submit'));
+            }
+
+            // Escape - Close modal
+            if (e.key === 'Escape' && document.getElementById('deploymentModal').classList.contains('active')) {
+                e.preventDefault();
+                closeModal();
+            }
+
+            // ? - Toggle keyboard hints
+            if (e.key === '?' && !e.target.matches('input, textarea')) {
+                e.preventDefault();
+                const hint = document.getElementById('keyboardHint');
+                hint.classList.toggle('show');
+                setTimeout(() => hint.classList.remove('show'), 5000);
+            }
+        });
+
+        // Real-time KM counter simulation
+        setInterval(function() {
+            const kms = document.querySelectorAll('.km-counter');
+            kms.forEach(km => {
+                if (km.closest('tr').querySelector('.status-active')) {
+                    const currentKm = parseInt(km.textContent);
+                    if (currentKm < 200) {
+                        km.textContent = (currentKm + Math.floor(Math.random() * 3)) + ' km';
+                    }
+                }
+            });
+
+            // Update total KMs
+            let totalKms = 0;
+            kms.forEach(km => {
+                totalKms += parseInt(km.textContent);
+            });
+            document.getElementById('todayKms').textContent = totalKms.toLocaleString();
+        }, 5000);
+    </script>
+</body>
+</html>

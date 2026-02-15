@@ -1,0 +1,126 @@
+Metric Category,Metric Name,Dimension,Date/Period,Value,Unit,Reference
+Deployments,Number of Deployments,Per Day,2025-12-01,10,count,
+Deployments,Number of Deployments,Per Day,2025-12-02,10,count,
+Deployments,Number of Deployments,Per Day,2025-12-03,10,count,
+Deployments,Number of Deployments,Per Week,2025-W48,30,count,
+Deployments,Number of Deployments,Per Month,2025-12,30,count,
+Distance,Kilometers Driven,Per Deployment,2025-12-01,45.5,km,Deployment ID: 1
+Distance,Kilometers Driven,Per Deployment,2025-12-01,67.8,km,Deployment ID: 2
+Distance,Kilometers Driven,Per Deployment,2025-12-01,89.2,km,Deployment ID: 3
+Distance,Kilometers Driven,Per Deployment,2025-12-01,54.3,km,Deployment ID: 4
+Distance,Kilometers Driven,Per Deployment,2025-12-01,112.6,km,Deployment ID: 5
+Distance,Kilometers Driven,Per Deployment,2025-12-01,78.9,km,Deployment ID: 6
+Distance,Kilometers Driven,Per Deployment,2025-12-01,95.4,km,Deployment ID: 7
+Distance,Kilometers Driven,Per Deployment,2025-12-01,43.7,km,Deployment ID: 8
+Distance,Kilometers Driven,Per Deployment,2025-12-01,126.5,km,Deployment ID: 9
+Distance,Kilometers Driven,Per Deployment,2025-12-01,87.3,km,Deployment ID: 10
+Distance,Kilometers Driven,Per Deployment,2025-12-02,58.2,km,Deployment ID: 11
+Distance,Kilometers Driven,Per Deployment,2025-12-02,103.8,km,Deployment ID: 12
+Distance,Kilometers Driven,Per Deployment,2025-12-02,72.4,km,Deployment ID: 13
+Distance,Kilometers Driven,Per Deployment,2025-12-02,91.6,km,Deployment ID: 14
+Distance,Kilometers Driven,Per Deployment,2025-12-02,65.9,km,Deployment ID: 15
+Distance,Kilometers Driven,Per Deployment,2025-12-02,118.3,km,Deployment ID: 16
+Distance,Kilometers Driven,Per Deployment,2025-12-02,82.5,km,Deployment ID: 17
+Distance,Kilometers Driven,Per Deployment,2025-12-02,76.8,km,Deployment ID: 18
+Distance,Kilometers Driven,Per Deployment,2025-12-02,94.2,km,Deployment ID: 19
+Distance,Kilometers Driven,Per Deployment,2025-12-02,107.6,km,Deployment ID: 20
+Distance,Kilometers Driven,Per Deployment,2025-12-03,55.4,km,Deployment ID: 21
+Distance,Kilometers Driven,Per Deployment,2025-12-03,88.7,km,Deployment ID: 22
+Distance,Kilometers Driven,Per Deployment,2025-12-03,69.9,km,Deployment ID: 23
+Distance,Kilometers Driven,Per Deployment,2025-12-03,101.3,km,Deployment ID: 24
+Distance,Kilometers Driven,Per Deployment,2025-12-03,84.6,km,Deployment ID: 25
+Distance,Kilometers Driven,Per Deployment,2025-12-03,62.8,km,Deployment ID: 26
+Distance,Kilometers Driven,Per Deployment,2025-12-03,97.2,km,Deployment ID: 27
+Distance,Kilometers Driven,Per Deployment,2025-12-03,73.5,km,Deployment ID: 28
+Distance,Kilometers Driven,Per Deployment,2025-12-03,115.8,km,Deployment ID: 29
+Distance,Kilometers Driven,Per Deployment,2025-12-03,80.4,km,Deployment ID: 30
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,45.5,km,Vehicle ID: 1
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,67.8,km,Vehicle ID: 2
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,89.2,km,Vehicle ID: 3
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,54.3,km,Vehicle ID: 4
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,112.6,km,Vehicle ID: 5
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,78.9,km,Vehicle ID: 7
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,95.4,km,Vehicle ID: 8
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,43.7,km,Vehicle ID: 9
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,126.5,km,Vehicle ID: 10
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,87.3,km,Vehicle ID: 12
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,58.2,km,Vehicle ID: 13
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,103.8,km,Vehicle ID: 14
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,72.4,km,Vehicle ID: 15
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,91.6,km,Vehicle ID: 16
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,65.9,km,Vehicle ID: 18
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,118.3,km,Vehicle ID: 19
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,82.5,km,Vehicle ID: 20
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,76.8,km,Vehicle ID: 21
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,94.2,km,Vehicle ID: 22
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,107.6,km,Vehicle ID: 23
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,55.4,km,Vehicle ID: 25
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,88.7,km,Vehicle ID: 26
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,69.9,km,Vehicle ID: 27
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,101.3,km,Vehicle ID: 28
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,84.6,km,Vehicle ID: 29
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,62.8,km,Vehicle ID: 30
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,97.2,km,Vehicle ID: 31
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,73.5,km,Vehicle ID: 32
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,115.8,km,Vehicle ID: 33
+Distance,Kilometers Driven,Per Vehicle,Dec 2025 - Jan 2026,80.4,km,Vehicle ID: 34
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,359.6,km,Client Location ID: 19
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,462.9,km,Client Location ID: 20
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,360.3,km,Client Location ID: 21
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,273.9,km,Client Location ID: 22
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,373.4,km,Client Location ID: 23
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,356.1,km,Client Location ID: 24
+Distance,Kilometers Driven,Per Client Location,Dec 2025 - Jan 2026,315.9,km,Client Location ID: 25
+Fleet Performance,Vehicle Utilization Rate,Overall,Dec 2025 - Jan 2026,66.67,percentage,30 active out of 45 total
+Attendance,Employees Present,Daily,2025-12-01,40,count,Out of 53 total employees
+Attendance,Employees Absent,Daily,2025-12-01,13,count,Out of 53 total employees
+Attendance,Attendance Rate,Daily,2025-12-01,75.47,percentage,
+Attendance,Employees Present,Daily,2025-12-02,10,count,Out of 53 total employees
+Attendance,Employees Absent,Daily,2025-12-02,43,count,Out of 53 total employees
+Attendance,Attendance Rate,Daily,2025-12-02,18.87,percentage,
+Performance,On-time Deployment Rate,Overall,Dec 2025 - Jan 2026,80.0,percentage,24 on-time out of 30 deployments
+Expenses,Reimbursement Amount,By Type - Toll,Dec 2025 - Jan 2026,6090.0,INR,
+Expenses,Reimbursement Amount,By Type - Puncture,Dec 2025 - Jan 2026,7545.0,INR,
+Expenses,Reimbursement Amount,By Type - Other,Dec 2025 - Jan 2026,8780.0,INR,
+Expenses,Total Reimbursement Amount,Overall,Dec 2025 - Jan 2026,22415.0,INR,
+Coverage,Client Locations Served,Unique Count,Dec 2025 - Jan 2026,7,count,"Location IDs: 19, 20, 21, 22, 23, 24, 25"
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,5,count,Client Location ID: 19
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,5,count,Client Location ID: 20
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,4,count,Client Location ID: 21
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,4,count,Client Location ID: 22
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,4,count,Client Location ID: 23
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,4,count,Client Location ID: 24
+Coverage,Deployments per Client Location,Per Location,Dec 2025 - Jan 2026,4,count,Client Location ID: 25
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Sameer Khan (ID: 10), Team Size: 6"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Neeraj Kumar (ID: 11), Team Size: 6"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Suraj Pal (ID: 12), Team Size: 6"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Nitin Sharma (ID: 13), Team Size: 4"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Nizam Ali (ID: 14), Team Size: 4"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,4,count,"Team Lead: Kishan Pal (ID: 15), Team Size: 4"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,3,count,"Team Lead: Rahul Kumar (ID: 8), Team Size: 4"
+Team Performance,Team Lead Deployments,Per Team Lead,Dec 2025 - Jan 2026,3,count,"Team Lead: Sanjay Kumar (ID: 9), Team Size: 4"
+Fleet Status,Vehicle Count by Status,Running,Current,40,count,88.89% of fleet
+Fleet Status,Vehicle Count by Status,Service,Current,3,count,6.67% of fleet
+Fleet Status,Vehicle Count by Status,Accidental,Current,2,count,4.44% of fleet
+HR Metrics,Active Employees,Current,Jan 2026,53,count,
+HR Metrics,Employees Left,Historical,All Time,0,count,
+HR Metrics,Employees by Designation,Area Manager,Current,4,count,
+HR Metrics,Employees by Designation,Director,Current,1,count,
+HR Metrics,Employees by Designation,Driver,Current,38,count,
+HR Metrics,Employees by Designation,Op Manager,Current,2,count,
+HR Metrics,Employees by Designation,Team Lead,Current,8,count,
+HR Metrics,Employee Tenure,Director,Current,6.02,years,Rajesh Kumar (ID: 1)
+HR Metrics,Employee Tenure,Op Manager,Current,5.9,years,Amit Singh (ID: 2)
+HR Metrics,Employee Tenure,Op Manager,Current,5.77,years,Priya Sharma (ID: 3)
+HR Metrics,Employee Tenure,Area Manager,Current,5.03,years,Vikram Verma (ID: 4)
+HR Metrics,Employee Tenure,Area Manager,Current,4.92,years,Neha Gupta (ID: 5)
+HR Metrics,Employee Tenure,Area Manager,Current,4.86,years,Suresh Yadav (ID: 6)
+HR Metrics,Employee Tenure,Area Manager,Current,4.73,years,Anjali Mehta (ID: 7)
+HR Metrics,Employee Tenure,Team Lead,Current,4.04,years,Rahul Kumar (ID: 8)
+HR Metrics,Employee Tenure,Team Lead,Current,3.98,years,Sanjay Kumar (ID: 9)
+HR Metrics,Employee Tenure,Team Lead,Current,3.86,years,Sameer Khan (ID: 10)
+HR Metrics,Employee Tenure,Team Lead,Current,3.81,years,Neeraj Kumar (ID: 11)
+HR Metrics,Employee Tenure,Team Lead,Current,3.71,years,Suraj Pal (ID: 12)
+HR Metrics,Employee Tenure,Team Lead,Current,3.61,years,Nitin Sharma (ID: 13)
+HR Metrics,Employee Tenure,Team Lead,Current,3.56,years,Nizam Ali (ID: 14)
+HR Metrics,Employee Tenure,Team Lead,Current,3.44,years,Kishan Pal (ID: 15)

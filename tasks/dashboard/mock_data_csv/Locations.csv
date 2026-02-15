@@ -1,0 +1,26 @@
+location_id,title,address,pincode,location_type
+1,Lado Sarai Parking,"Lado Sarai, Mehrauli",110030,Parking
+2,Okhla Industrial Parking,Okhla Phase 2,110020,Parking
+3,Faridabad Sector 12 Parking,"Sector 12, Faridabad",121007,Parking
+4,Kirti Nagar Parking,Kirti Nagar Industrial Area,110015,Parking
+5,Badli Parking,"Badli, Outer Ring Road",110042,Parking
+6,Najafgarh Parking,Najafgarh Road,110043,Parking
+7,Baderpur Parking,Baderpur Border,110044,Parking
+8,Dwarka RTS Parking,"Sector 22, Dwarka",110075,Parking
+9,Burari Parking,Burari Crossing,110084,Parking
+10,Ballabgarh Parking,"Ballabgarh, Faridabad",121004,Parking
+11,Lado Sarai Hub,Lado Sarai Main Road,110030,Delivery Hub
+12,Okhla Hub,Okhla Phase 3 Industrial Area,110020,Delivery Hub
+13,Faridabad Hub,"Sector 25, Faridabad",121004,Delivery Hub
+14,Kirti Nagar Hub,"Kirti Nagar, District Centre",110015,Delivery Hub
+15,Badli Hub,Badli Industrial Area,110042,Delivery Hub
+16,Najafgarh Hub,Najafgarh Central,110043,Delivery Hub
+17,Dwarka Hub,"Sector 18, Dwarka",110078,Delivery Hub
+18,Burari Hub,Burari GT Road,110084,Delivery Hub
+19,Amazon Warehouse Okhla,Okhla Phase 1,110020,Destination Hub
+20,Flipkart Hub Faridabad,"Sector 30, Faridabad",121003,Destination Hub
+21,Delhivery Center Lado Sarai,Lado Sarai,110030,Destination Hub
+22,Blue Dart Hub Kirti Nagar,Kirti Nagar,110015,Destination Hub
+23,Shahpur Jat Warehouse,Shahpur Jat,110049,Destination Hub
+24,BigBasket Hub Dwarka,"Sector 21, Dwarka",110077,Destination Hub
+25,Zomato Hub Badli,Badli,110042,Destination Hub

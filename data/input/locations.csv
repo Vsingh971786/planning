@@ -1,0 +1,21 @@
+location_id,title,address,pincode,location_type
+LOC1,LADOSARAI,"Lado Sarai, Mehrauli",110030,Origin Hub
+LOC2,OKHLA,Okhla Phase 2,110020,Origin Hub
+LOC3,BALLABGARH,"Ballabgarh, Faridabad",121004,Origin Hub
+LOC4,FARIDABAD,"Sector 12, Faridabad",121007,Origin Hub
+LOC5,KIRTI NAGAR,Kirti Nagar Industrial Area,110015,Origin Hub
+LOC6,BADLI,"Badli, Outer Ring Road",110042,Origin Hub
+LOC7,NAJAFGARH,Najafgarh Road,110043,Origin Hub
+LOC8,BADARPUR,Baderpur Border,110044,Origin Hub
+LOC9,DWARKA RTS,"Sector 22, Dwarka",110075,Origin Hub
+LOC10,SHAHPUR JAT,Shahpur jat-01,110084,Origin Hub
+LOC11,BURARI,Burari Crossing,110030,Origin Hub
+LOC12,AALI PARKING,Aali parking,110076,Parking
+LOC13,SULTANPURI,Sultanpuri,110086,Origin Hub
+LOC14,GREATER NOIDA,Greater Noida,201009,Origin Hub
+LOC15,BAMDOLI,Gurugram,122017,Origin Hub
+LOC16,RANGPURI,Rangpuri,110037,Parking
+LOC17,MANDOLI,Mandoli,110093,Parking
+LOC18,GGN SEC 12,Gurugram,122022,Origin Hub
+LOC19,SAMPLA,Gurugram,124501,Origin Hub
+LOC20,GGN PARKING,Gurugram,122018,PARKING

@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewego | India's Premier Electric Logistics Network</title>
+    <meta name="description" content="India's leading EV logistics provider. 500+ electric vehicles, 8M+ deliveries, transforming last-mile delivery across Delhi NCR & Jaipur.">
+    
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #0f172a;
+            --accent: #3b82f6;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            
+            --font-heading: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-white);
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-nav {
+            padding: 0.625rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-nav:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-nav::after {
+            display: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 50%, #ffffff 100%);
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-family: var(--font-heading);
+            letter-spacing: -2px;
+        }
+        
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content .tagline {
+            font-size: 1.375rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Trust Bar */
+        .trust-bar {
+            background: var(--secondary);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+        
+        .trust-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .trust-icon {
+            font-size: 1.25rem;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 6rem 2rem;
+            background: var(--bg-white);
+        }
+        
+        .stats-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-family: var(--font-heading);
+            letter-spacing: -1px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        
+        .stat-card-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            font-family: var(--font-heading);
+        }
+        
+        .stat-card-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+        
+        .services-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .service-card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+        
+        .service-link:hover {
+            gap: 0.75rem;
+        }
+        
+        /* Clients Section */
+        .clients-section {
+            padding: 6rem 2rem;
+            background: var(--bg-white);
+        }
+        
+        .clients-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .client-logo {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-light);
+            height: 120px;
+        }
+        
+        .client-logo:hover {
+            background: var(--bg-white);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e3a4a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-container h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+        
+        .cta-container p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .btn-white:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .footer-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            opacity: 0.7;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary-light);
+            padding-left: 4px;
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.7;
+            font-size: 0.875rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 24px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-visual {
+                order: -1;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ewego</a>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#clients">Clients</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact" class="btn-nav">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    India's Premier <span class="highlight">Electric Logistics</span> Network
+                </h1>
+                <p class="tagline">
+                    Transforming last-mile delivery with zero-emission excellence. 
+                    Building sustainable supply chains for tomorrow, today.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">500+</div>
+                        <div class="hero-stat-label">EV Fleet</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">8M+</div>
+                        <div class="hero-stat-label">Deliveries</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">47%</div>
+                        <div class="hero-stat-label">Market Share</div>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        Start Partnership
+                        <span>→</span>
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        Explore Solutions
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <svg class="hero-image" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="500" height="400" fill="#ecfdf5" rx="20"/>
+                    <circle cx="250" cy="200" r="120" fill="#d1fae5" opacity="0.5"/>
+                    <circle cx="250" cy="200" r="80" fill="#a7f3d0" opacity="0.7"/>
+                    <circle cx="250" cy="200" r="40" fill="#10b981"/>
+                    <text x="250" y="210" text-anchor="middle" font-size="80" fill="white" font-weight="bold">🚛</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-container">
+            <div class="trust-item">
+                <span class="trust-icon">✓</span>
+                <span>ISO 9001:2015 Certified</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🏆</span>
+                <span>FAME II Approved Partner</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🌍</span>
+                <span>Carbon Neutral Operations</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">⚡</span>
+                <span>99.5% Uptime Guarantee</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Section -->
+    <section class="stats-section" id="impact">
+        <div class="stats-container">
+            <div class="section-header">
+                <span class="section-tag">Operational Excellence</span>
+                <h2 class="section-title">Driving Impact at Scale</h2>
+                <p class="section-subtitle">
+                    Since inception, we've built North India's most reliable EV logistics network—
+                    seamlessly connecting retail, e-commerce, and hyperlocal sectors.
+                </p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-card-icon">🚚</span>
+                    <div class="stat-card-number">500+</div>
+                    <div class="stat-card-label">Electric vehicles deployed across Delhi NCR & Jaipur</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-card-icon">📦</span>
+                    <div class="stat-card-number">8M+</div>
+                    <div class="stat-card-label">Annual deliveries completed with 99.5% success rate</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-card-icon">🌱</span>
+                    <div class="stat-card-number">1.8M kg</div>
+                    <div class="stat-card-label">CO₂ emissions eliminated annually through EV operations</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-card-icon">🛣️</span>
+                    <div class="stat-card-number">9.9M km</div>
+                    <div class="stat-card-label">Zero-emission kilometers covered on sustainable transport</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-card-icon">📈</span>
+                    <div class="stat-card-number">47%</div>
+                    <div class="stat-card-label">Market leadership in Jaipur's electric last-mile logistics</div>
+                </div>
+                
+                <div class="stat-card">
+                    <span class="stat-card-icon">⚡</span>
+                    <div class="stat-card-number">100%</div>
+                    <div class="stat-card-label">Electric fleet with advanced telematics & real-time tracking</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="services-container">
+            <div class="section-header">
+                <span class="section-tag">Solutions</span>
+                <h2 class="section-title">Enterprise-Grade Logistics Services</h2>
+                <p class="section-subtitle">
+                    Integrated, tech-enabled logistics solutions designed for business scale and sustainability.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-card-icon">📦</div>
+                    <h3>Last-Mile Delivery</h3>
+                    <p>
+                        High-reliability intra-city delivery using our electric fleet. Perfect for 
+                        e-commerce, retail, and quick-commerce with same-day delivery capabilities.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-icon">🏭</div>
+                    <h3>Third-Party Logistics (3PL)</h3>
+                    <p>
+                        Complete EV logistics management—warehousing, fleet operations, and workforce 
+                        deployment. End-to-end solutions for enterprise clients.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-icon">🛒</div>
+                    <h3>On-Demand B2C Deliveries</h3>
+                    <p>
+                        Dynamic intra-city delivery for e-commerce, grocery, and QSR brands. 
+                        Real-time tracking and customer notifications built-in.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-icon">🚗</div>
+                    <h3>Fleet Leasing & Deployment</h3>
+                    <p>
+                        Managed EV leasing solutions for enterprises seeking cost-effective green 
+                        mobility. Zero operational hassle, maximum sustainability impact.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-icon">📊</div>
+                    <h3>Technology & Analytics</h3>
+                    <p>
+                        Advanced telematics, route optimization, and data intelligence. Real-time 
+                        dashboards providing complete visibility into your logistics operations.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-icon">🔌</div>
+                    <h3>API Integration</h3>
+                    <p>
+                        Seamless integration with your existing systems. RESTful APIs for order 
+                        management, tracking, and automated dispatch workflows.
+                    </p>
+                    <a href="#" class="service-link">
+                        Learn more
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Clients Section -->
+    <section class="clients-section" id="clients">
+        <div class="clients-container">
+            <div class="section-header">
+                <span class="section-tag">Trusted By</span>
+                <h2 class="section-title">Powering India's Leading Brands</h2>
+                <p class="section-subtitle">
+                    From D2C startups to Fortune 500 companies—our clients trust us with their most critical deliveries.
+                </p>
+            </div>
+            
+            <div class="clients-grid">
+                <div class="client-logo">Amazon</div>
+                <div class="client-logo">Flipkart</div>
+                <div class="client-logo">Zomato</div>
+                <div class="client-logo">Swiggy</div>
+                <div class="client-logo">BigBasket</div>
+                <div class="client-logo">Myntra</div>
+                <div class="client-logo">Delhivery</div>
+                <div class="client-logo">Blue Dart</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-container">
+            <h2>Ready to Transform Your Logistics?</h2>
+            <p>
+                Join 500+ businesses already delivering sustainably. Let's build 
+                your zero-emission supply chain together.
+            </p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-white">
+                    Schedule Consultation
+                    <span>→</span>
+                </a>
+                <a href="#" class="btn btn-outline">
+                    Download Case Studies
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ewego</h3>
+                    <p>
+                        India's premier electric logistics network. Transforming last-mile 
+                        delivery with zero-emission excellence across Delhi NCR & Jaipur.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">
+                            <span>f</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <span>in</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <span>▶</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Last-Mile Delivery</a></li>
+                        <li><a href="#services">3PL Solutions</a></li>
+                        <li><a href="#services">B2C Deliveries</a></li>
+                        <li><a href="#services">Fleet Leasing</a></li>
+                        <li><a href="#services">API Integration</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#news">Press & News</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#case-studies">Case Studies</a></li>
+                        <li><a href="#documentation">API Docs</a></li>
+                        <li><a href="#support">Support</a></li>
+                        <li><a href="#partners">Become a Partner</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ewego Logistics Pvt. Ltd. All rights reserved.</p>
+                <div>
+                    <a href="#privacy" style="margin-right: 1.5rem; color: white; opacity: 0.7; text-decoration: none;">Privacy Policy</a>
+                    <a href="#terms" style="color: white; opacity: 0.7; text-decoration: none;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    const navbar = document.querySelector('.navbar');
+                    const navbarHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.stat-card, .service-card, .client-logo').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+    
+</body>
+</html>

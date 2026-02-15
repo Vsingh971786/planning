@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Logistics Mobile App - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* iPhone-style container */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 1000;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* App screens */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Status bar */
+        .status-bar {
+            height: 44px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            color: white;
+            font-size: 12px;
+            padding-top: 8px;
+        }
+
+        .time {
+            font-weight: 600;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Top navigation bar */
+        .nav-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-bar h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Content area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            background: #f7f8fa;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+        }
+
+        .app-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .app-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .app-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-bottom: 50px;
+        }
+
+        .login-form {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .biometric-btn {
+            margin-top: 20px;
+            text-align: center;
+            color: #667eea;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            padding-top: 30px;
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            margin-top: -30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .quick-actions {
+            padding: 0 20px 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .action-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* QR Scanner */
+        .scanner-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+            position: relative;
+        }
+
+        .scanner-viewfinder {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .scanner-overlay {
+            width: 250px;
+            height: 250px;
+            border: 3px solid white;
+            border-radius: 20px;
+            position: relative;
+            animation: scan-pulse 2s infinite;
+        }
+
+        @keyframes scan-pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            animation: scan-move 2s infinite;
+        }
+
+        @keyframes scan-move {
+            0% { top: 0; }
+            50% { top: 100%; }
+            100% { top: 0; }
+        }
+
+        .scanner-text {
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .scanner-actions {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Attendance Screen */
+        .location-card {
+            margin: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .location-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .location-icon {
+            font-size: 24px;
+        }
+
+        .location-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px;
+            background: #f7f8fa;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .location-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .location-label {
+            color: #888;
+        }
+
+        .location-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .accuracy-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #c6f6d5;
+            color: #22543d;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .punch-button {
+            margin: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        .punch-button.out {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+        }
+
+        .punch-button:active {
+            transform: scale(0.98);
+        }
+
+        .attendance-status {
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #c6f6d5;
+            color: #22543d;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .time-label {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .time-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .duration-display {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .duration-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .duration-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        /* Deployment Form */
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f7f8fa;
+        }
+
+        .form-field input:disabled {
+            background: #f0f0f0;
+            color: #888;
+        }
+
+        .locked-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 280px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Deployment List */
+        .deployment-list {
+            padding: 20px;
+        }
+
+        .deployment-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .deployment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .deployment-id {
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .deployment-status {
+            padding: 4px 10px;
+            background: #c6f6d5;
+            color: #22543d;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .deployment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .info-icon {
+            color: #888;
+        }
+
+        .info-text {
+            color: #333;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #888;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .screen.active {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+            
+            <!-- Login Screen -->
+            <div class="screen active" id="loginScreen">
+                <div class="login-container">
+                    <div class="app-logo">🚛</div>
+                    <div class="app-title">EV Logistics</div>
+                    <div class="app-subtitle">Deployment & Attendance Management</div>
+                    
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label>Employee Code</label>
+                            <input type="text" id="empCode" placeholder="Enter your code" value="DRV001">
+                        </div>
+                        <div class="form-group">
+                            <label>Password / OTP</label>
+                            <input type="password" id="password" placeholder="Enter password" value="1234">
+                        </div>
+                        <button class="btn-primary" onclick="login()">Login</button>
+                        <div class="biometric-btn" onclick="login()">👆</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Screen -->
+            <div class="screen" id="dashboardScreen">
+                <div class="status-bar">
+                    <span class="time" id="currentTime">9:41</span>
+                    <div class="status-icons">
+                        <span>📶</span>
+                        <span>📡</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header">
+                    <div class="welcome-text">Welcome back,</div>
+                    <div class="user-name">Prithvi Raj</div>
+                </div>
+
+                <div class="content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-label">Today's Deployments</div>
+                            <div class="stat-value">2</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-label">Hours Worked</div>
+                            <div class="stat-value" id="hoursWorked">0.0h</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚗</div>
+                            <div class="stat-label">KMs Driven</div>
+                            <div class="stat-value">127</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-label">Attendance</div>
+                            <div class="stat-value" id="attendanceStatus">—</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h2 class="section-title">Quick Actions</h2>
+                        <div class="action-grid">
+                            <button class="action-btn" onclick="showScreen('scannerScreen')">
+                                <div class="action-icon">📷</div>
+                                <div class="action-label">Scan Vehicle QR</div>
+                            </button>
+                            <button class="action-btn" onclick="showScreen('attendanceScreen')">
+                                <div class="action-icon">👤</div>
+                                <div class="action-label">Punch In/Out</div>
+                            </button>
+                            <button class="action-btn" onclick="showScreen('deploymentsScreen')">
+                                <div class="action-icon">📋</div>
+                                <div class="action-label">My Deployments</div>
+                            </button>
+                            <button class="action-btn" onclick="alert('Reimbursements feature coming soon!')">
+                                <div class="action-icon">💰</div>
+                                <div class="action-label">Reimbursements</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-nav">
+                    <button class="nav-item active">
+                        <div class="nav-icon">🏠</div>
+                        <div class="nav-label">Home</div>
+                    </button>
+                    <button class="nav-item" onclick="showScreen('deploymentsScreen')">
+                        <div class="nav-icon">📋</div>
+                        <div class="nav-label">Tasks</div>
+                    </button>
+                    <button class="nav-item" onclick="showScreen('attendanceScreen')">
+                        <div class="nav-icon">⏰</div>
+                        <div class="nav-label">Attendance</div>
+                    </button>
+                    <button class="nav-item" onclick="alert('Profile settings')">
+                        <div class="nav-icon">👤</div>
+                        <div class="nav-label">Profile</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- QR Scanner Screen -->
+            <div class="screen" id="scannerScreen">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                    <div class="status-icons">
+                        <span>📶</span>
+                        <span>📡</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                
+                <div class="nav-bar">
+                    <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+                    <h1>Scan Vehicle QR Code</h1>
+                    <span></span>
+                </div>
+
+                <div class="scanner-container">
+                    <div class="scanner-viewfinder">
+                        <div class="scanner-overlay">
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <div class="scanner-text">
+                        Position the QR code within the frame<br>
+                        The camera will scan automatically
+                    </div>
+                    <div class="scanner-actions">
+                        <button class="btn-secondary" onclick="simulateScan()">Simulate QR Scan</button>
+                        <button class="btn-secondary" onclick="showScreen('dashboardScreen')">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deployment Creation Screen -->
+            <div class="screen" id="deploymentScreen">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                    <div class="status-icons">
+                        <span>📶</span>
+                        <span>📡</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                
+                <div class="nav-bar">
+                    <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+                    <h1>Create Deployment</h1>
+                    <span></span>
+                </div>
+
+                <div class="content">
+                    <div class="form-container">
+                        <div class="form-card">
+                            <div class="form-card-title">📋 Deployment Details</div>
+                            
+                            <div class="form-field">
+                                <label>Date</label>
+                                <input type="date" id="deploymentDate" value="2026-02-02">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Start Time</label>
+                                <input type="time" id="deploymentTime" value="09:00">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Client *</label>
+                                <select id="clientSelect">
+                                    <option>Amazon Logistics</option>
+                                    <option>Flipkart Supply Chain</option>
+                                    <option>Delhivery</option>
+                                    <option>Blue Dart Express</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <div class="form-card-title">🚗 Vehicle & Driver</div>
+                            
+                            <div class="form-field">
+                                <label>Vehicle (from QR Code) 🔒</label>
+                                <input type="text" value="MH-01-AB-1234" disabled>
+                            </div>
+
+                            <div class="form-field">
+                                <label>Driver (You) 🔒</label>
+                                <input type="text" value="Prithvi Raj" disabled>
+                            </div>
+
+                            <div class="form-field">
+                                <label>Team Lead (Auto-assigned) 🔒</label>
+                                <input type="text" value="Rahul Yadav" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <div class="form-card-title">📝 Additional Info</div>
+                            
+                            <div class="form-field">
+                                <label>Comments (Optional)</label>
+                                <textarea rows="3" placeholder="Any special instructions or notes..."></textarea>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" onclick="createDeployment()">🚀 Start Deployment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Screen -->
+            <div class="screen" id="attendanceScreen">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                    <div class="status-icons">
+                        <span>📶</span>
+                        <span>📡</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                
+                <div class="nav-bar">
+                    <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+                    <h1>Attendance</h1>
+                    <span></span>
+                </div>
+
+                <div class="content">
+                    <div class="location-card">
+                        <div class="location-header">
+                            <span class="location-icon">📍</span>
+                            <span class="location-title">Current Location</span>
+                        </div>
+                        <div class="location-info">
+                            <div class="location-row">
+                                <span class="location-label">Latitude:</span>
+                                <span class="location-value" id="latitude">28.7041° N</span>
+                            </div>
+                            <div class="location-row">
+                                <span class="location-label">Longitude:</span>
+                                <span class="location-value" id="longitude">77.1025° E</span>
+                            </div>
+                            <div class="location-row">
+                                <span class="location-label">Accuracy:</span>
+                                <span class="accuracy-badge">± 12 meters</span>
+                            </div>
+                            <div class="location-row">
+                                <span class="location-label">Location:</span>
+                                <span class="location-value">AALI Parking Hub ✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="attendanceNotPunched">
+                        <button class="punch-button" onclick="punchIn()">
+                            <span style="font-size: 24px;">🟢</span>
+                            <span>PUNCH IN</span>
+                        </button>
+                    </div>
+
+                    <div id="attendancePunched" style="display: none;">
+                        <div class="attendance-status">
+                            <span class="status-badge">✅ Active Attendance</span>
+                            <div class="time-display">
+                                <div>
+                                    <div class="time-label">Punched In</div>
+                                    <div class="time-value" id="punchInTime">—</div>
+                                </div>
+                                <div>
+                                    <div class="time-label">Location</div>
+                                    <div class="time-value">AALI Hub ✓</div>
+                                </div>
+                            </div>
+                            <div class="duration-display">
+                                <div class="duration-label">Duration</div>
+                                <div class="duration-value" id="durationDisplay">0h 00m</div>
+                            </div>
+                        </div>
+                        <button class="punch-button out" onclick="punchOut()">
+                            <span style="font-size: 24px;">🔴</span>
+                            <span>PUNCH OUT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bottom-nav">
+                    <button class="nav-item" onclick="showScreen('dashboardScreen')">
+                        <div class="nav-icon">🏠</div>
+                        <div class="nav-label">Home</div>
+                    </button>
+                    <button class="nav-item">
+                        <div class="nav-icon">📋</div>
+                        <div class="nav-label">Tasks</div>
+                    </button>
+                    <button class="nav-item active">
+                        <div class="nav-icon">⏰</div>
+                        <div class="nav-label">Attendance</div>
+                    </button>
+                    <button class="nav-item">
+                        <div class="nav-icon">👤</div>
+                        <div class="nav-label">Profile</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Deployments List Screen -->
+            <div class="screen" id="deploymentsScreen">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                    <div class="status-icons">
+                        <span>📶</span>
+                        <span>📡</span>
+                        <span>🔋</span>
+                    </div>
+                </div>
+                
+                <div class="nav-bar">
+                    <button class="back-btn" onclick="showScreen('dashboardScreen')">←</button>
+                    <h1>My Deployments</h1>
+                    <span></span>
+                </div>
+
+                <div class="content">
+                    <div class="deployment-list" id="deploymentList">
+                        <div class="deployment-card">
+                            <div class="deployment-header">
+                                <span class="deployment-id">#DEP-001</span>
+                                <span class="deployment-status">🟢 Active</span>
+                            </div>
+                            <div class="deployment-info">
+                                <div class="info-row">
+                                    <span class="info-icon">📅</span>
+                                    <span class="info-text">Feb 2, 2026 - 08:30 AM</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">🚗</span>
+                                    <span class="info-text">MH-01-AB-1234</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">🏢</span>
+                                    <span class="info-text">Amazon Logistics</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">📏</span>
+                                    <span class="info-text">45 km driven</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="deployment-card">
+                            <div class="deployment-header">
+                                <span class="deployment-id">#DEP-002</span>
+                                <span class="deployment-status" style="background: #bee3f8; color: #2c5282;">✓ Completed</span>
+                            </div>
+                            <div class="deployment-info">
+                                <div class="info-row">
+                                    <span class="info-icon">📅</span>
+                                    <span class="info-text">Feb 1, 2026</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">🚗</span>
+                                    <span class="info-text">DL-07-CD-5678</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">🏢</span>
+                                    <span class="info-text">Flipkart Supply Chain</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-icon">📏</span>
+                                    <span class="info-text">82 km driven</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-nav">
+                    <button class="nav-item" onclick="showScreen('dashboardScreen')">
+                        <div class="nav-icon">🏠</div>
+                        <div class="nav-label">Home</div>
+                    </button>
+                    <button class="nav-item active">
+                        <div class="nav-icon">📋</div>
+                        <div class="nav-label">Tasks</div>
+                    </button>
+                    <button class="nav-item" onclick="showScreen('attendanceScreen')">
+                        <div class="nav-icon">⏰</div>
+                        <div class="nav-label">Attendance</div>
+                    </button>
+                    <button class="nav-item">
+                        <div class="nav-icon">👤</div>
+                        <div class="nav-label">Profile</div>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <div class="success-title" id="successTitle">Success!</div>
+            <div class="success-message" id="successMessage">Operation completed successfully</div>
+            <button class="btn-primary" onclick="closeSuccessModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let punchInStartTime = null;
+        let durationInterval = null;
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.querySelectorAll('.time').forEach(el => {
+                el.textContent = `${hours}:${minutes}`;
+            });
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Simulate GPS
+        function updateGPS() {
+            const lat = 28.7041 + (Math.random() - 0.5) * 0.0001;
+            const lng = 77.1025 + (Math.random() - 0.5) * 0.0001;
+            document.getElementById('latitude').textContent = lat.toFixed(6) + '° N';
+            document.getElementById('longitude').textContent = lng.toFixed(6) + '° E';
+        }
+        setInterval(updateGPS, 3000);
+
+        // Screen navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Login
+        function login() {
+            showSuccessMessage('Login Successful', 'Welcome back, Prithvi Raj!');
+            setTimeout(() => {
+                closeSuccessModal();
+                showScreen('dashboardScreen');
+            }, 1500);
+        }
+
+        // QR Code Scan
+        function simulateScan() {
+            setTimeout(() => {
+                showSuccessMessage('QR Code Scanned', 'Vehicle: MH-01-AB-1234');
+                setTimeout(() => {
+                    closeSuccessModal();
+                    showScreen('deploymentScreen');
+                }, 1500);
+            }, 1000);
+        }
+
+        // Create Deployment
+        function createDeployment() {
+            showSuccessMessage('Deployment Created', 'Deployment #DEP-003 started successfully!');
+            
+            // Add to deployment list
+            setTimeout(() => {
+                const deploymentList = document.getElementById('deploymentList');
+                const newCard = `
+                    <div class="deployment-card">
+                        <div class="deployment-header">
+                            <span class="deployment-id">#DEP-003</span>
+                            <span class="deployment-status">🟢 Active</span>
+                        </div>
+                        <div class="deployment-info">
+                            <div class="info-row">
+                                <span class="info-icon">📅</span>
+                                <span class="info-text">Feb 2, 2026 - 09:00 AM</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-icon">🚗</span>
+                                <span class="info-text">MH-01-AB-1234</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-icon">🏢</span>
+                                <span class="info-text">${document.getElementById('clientSelect').value}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-icon">📏</span>
+                                <span class="info-text">0 km driven</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                deploymentList.insertAdjacentHTML('afterbegin', newCard);
+                
+                closeSuccessModal();
+                showScreen('dashboardScreen');
+            }, 2000);
+        }
+
+        // Punch In
+        function punchIn() {
+            punchInStartTime = new Date();
+            const timeStr = punchInStartTime.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            
+            document.getElementById('punchInTime').textContent = timeStr;
+            document.getElementById('attendanceNotPunched').style.display = 'none';
+            document.getElementById('attendancePunched').style.display = 'block';
+            document.getElementById('attendanceStatus').textContent = '✓';
+            
+            showSuccessMessage('Punch In Successful', `Location: AALI Parking Hub\nTime: ${timeStr}`);
+            
+            // Start duration counter
+            durationInterval = setInterval(updateDuration, 1000);
+            
+            setTimeout(closeSuccessModal, 2000);
+        }
+
+        // Punch Out
+        function punchOut() {
+            const punchOutTime = new Date();
+            const duration = Math.floor((punchOutTime - punchInStartTime) / 1000 / 60); // minutes
+            const hours = Math.floor(duration / 60);
+            const minutes = duration % 60;
+            
+            showSuccessMessage('Punch Out Successful', `Total work time: ${hours}h ${minutes}m`);
+            
+            // Reset
+            clearInterval(durationInterval);
+            document.getElementById('attendanceNotPunched').style.display = 'block';
+            document.getElementById('attendancePunched').style.display = 'none';
+            punchInStartTime = null;
+            
+            // Update dashboard
+            document.getElementById('hoursWorked').textContent = `${hours}.${Math.round(minutes/6)}h`;
+            
+            setTimeout(closeSuccessModal, 2000);
+        }
+
+        // Update Duration
+        function updateDuration() {
+            if (!punchInStartTime) return;
+            
+            const now = new Date();
+            const duration = Math.floor((now - punchInStartTime) / 1000 / 60); // minutes
+            const hours = Math.floor(duration / 60);
+            const minutes = duration % 60;
+            
+            document.getElementById('durationDisplay').textContent = `${hours}h ${minutes.toString().padStart(2, '0')}m`;
+            document.getElementById('hoursWorked').textContent = `${hours}.${Math.round(minutes/6)}h`;
+        }
+
+        // Success Modal
+        function showSuccessMessage(title, message) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').classList.add('show');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

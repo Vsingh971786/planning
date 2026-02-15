@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver App - Dual Punch-In Demo (Simple)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            max-width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .time {
+            font-weight: 600;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        .content.no-nav {
+            padding-bottom: 20px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Status Card */
+        .status-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .status-card h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-card .status-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .status-item {
+            text-align: center;
+        }
+
+        .status-item .label {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .status-item .value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Journey Timeline */
+        .journey-timeline {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .journey-timeline h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 28px;
+            width: 2px;
+            height: calc(100% - 8px);
+            background: #dee2e6;
+        }
+
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .timeline-dot.completed {
+            background: #28a745;
+            color: white;
+        }
+
+        .timeline-dot.active {
+            background: #667eea;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-dot.pending {
+            background: #e9ecef;
+            color: #adb5bd;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .timeline-content .time {
+            font-size: 11px;
+            color: #6c757d;
+        }
+
+        .timeline-content .location {
+            font-size: 11px;
+            color: #6c757d;
+            margin-top: 2px;
+        }
+
+        /* Action Cards */
+        .action-section {
+            margin-bottom: 15px;
+        }
+
+        .action-section h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .action-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .action-card.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .action-card.success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+        }
+
+        .action-card.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+        }
+
+        .action-card .action-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .action-card .action-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .action-card .action-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .action-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-card.disabled:hover {
+            transform: none;
+            border-color: #e9ecef;
+            box-shadow: none;
+        }
+
+        /* GPS Status */
+        .gps-status {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 20px 15px;
+            flex-shrink: 0;
+        }
+
+        .gps-status.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .gps-status.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .modal h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .modal p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* QR Scanner */
+        .qr-scanner {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-frame {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            margin: 0 auto 15px;
+            position: relative;
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0%, 100% { border-color: #667eea; }
+            50% { border-color: #28a745; }
+        }
+
+        .qr-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            animation: scanline 2s infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .qr-text {
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Deployment Form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .selected-info {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .selected-info .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .selected-info .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .selected-info .label {
+            color: #6c757d;
+        }
+
+        .selected-info .value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Success Animation */
+        @keyframes successPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-icon {
+            animation: successPop 0.5s ease-out;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #e9ecef;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+        }
+
+        .nav-item .icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item .label {
+            font-size: 10px;
+            color: #6c757d;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+        }
+
+        .app-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .app-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .app-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .login-form {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-form .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .login-form .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            padding-bottom: 25px;
+            flex-shrink: 0;
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Demo Controls */
+        .demo-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .demo-controls h4 {
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .demo-controls button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 5px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .demo-controls button:hover {
+            background: #5568d3;
+        }
+
+        @media (max-width: 768px) {
+            .demo-controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Demo Controls (for presentation) -->
+    <div class="demo-controls">
+        <h4>🎬 Demo Controls</h4>
+        <button onclick="resetDemo()">🔄 Reset Demo</button>
+        <button onclick="simulateParkingPunch()">🅿️ Parking Punch-In</button>
+        <button onclick="simulateVehicleScan()">🚗 Scan Vehicle</button>
+        <button onclick="simulateClientPunch()">🏢 Client Punch-In</button>
+        <button onclick="simulateClientPunchOut()">✅ Client Punch-Out</button>
+        <button onclick="simulateParkingPunchOut()">🏁 Parking Punch-Out</button>
+    </div>
+
+    <div class="phone-frame">
+
+        <!-- Login Screen -->
+        <div class="content screen active no-nav" id="loginScreen">
+            <div class="login-container">
+                <div class="app-logo">🚗</div>
+                <div class="app-title">AALI Driver App</div>
+                <div class="app-subtitle">Dual Punch-In System<br>Parking + Client Hub Attendance</div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="employeeId" placeholder="Enter Employee ID" value="AALI01234">
+                    </div>
+                    <div class="form-group">
+                        <label>OTP</label>
+                        <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" value="123456">
+                    </div>
+                    <button class="btn-login" onclick="login()">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div class="content screen" id="dashboardScreen">
+            <div class="status-bar">
+                <div class="time" id="currentTime">9:41 AM</div>
+                <div>📶 🔋 100%</div>
+            </div>
+
+            <div class="dashboard-header">
+                <div class="welcome-text">Welcome back,</div>
+                <div class="user-name" id="dashboardDriverName">Rajesh Kumar</div>
+            </div>
+
+            <!-- GPS Status -->
+            <div class="gps-status" id="gpsStatus">
+                <span>📍</span>
+                <span id="gpsText">GPS: AALI Parking Hub</span>
+            </div>
+
+            <div class="content">
+                <div class="content-wrapper">
+                    <!-- Quick Actions -->
+                    <div class="action-section">
+                        <h3>⚡ Quick Actions</h3>
+                        <div id="actionsContainer">
+                            <!-- Actions will be dynamically updated -->
+                        </div>
+                    </div>
+
+                    <!-- Today's Journey Timeline -->
+                    <div class="journey-timeline">
+                        <h3>📋 Today's Journey</h3>
+                        <div id="timelineContainer">
+                            <div class="timeline-item">
+                                <div class="timeline-dot pending">1</div>
+                                <div class="timeline-content">
+                                    <div class="title">Parking Punch-In</div>
+                                    <div class="time">Not started</div>
+                                    <div class="location">AALI Parking Hub</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot pending">2</div>
+                                <div class="timeline-content">
+                                    <div class="title">Create Deployment</div>
+                                    <div class="time">Pending</div>
+                                    <div class="location">Scan vehicle QR</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot pending">3</div>
+                                <div class="timeline-content">
+                                    <div class="title">Client Hub Punch-In</div>
+                                    <div class="time">Pending</div>
+                                    <div class="location">Client location</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot pending">4</div>
+                                <div class="timeline-content">
+                                    <div class="title">Client Hub Punch-Out</div>
+                                    <div class="time">Pending</div>
+                                    <div class="location">Complete delivery</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot pending">5</div>
+                                <div class="timeline-content">
+                                    <div class="title">Parking Punch-Out</div>
+                                    <div class="time">Pending</div>
+                                    <div class="location">End of day</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item" style="color: #667eea;">
+                    <div class="icon">🏠</div>
+                    <div class="label">Home</div>
+                </div>
+                <div class="nav-item" onclick="showJourneyDetails()">
+                    <div class="icon">📋</div>
+                    <div class="label">Journey</div>
+                </div>
+                <div class="nav-item" onclick="showHistoryScreen()">
+                    <div class="icon">📊</div>
+                    <div class="label">History</div>
+                </div>
+                <div class="nav-item" onclick="alert('Profile settings')">
+                    <div class="icon">👤</div>
+                    <div class="label">Profile</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Scanner Screen -->
+        <div class="content screen no-nav" id="qrScannerScreen">
+            <h2 style="text-align: center; margin-bottom: 20px; font-size: 18px;">📱 Scan Vehicle QR</h2>
+            
+            <div class="qr-scanner">
+                <div class="qr-frame"></div>
+                <div class="qr-text">Position QR code within frame</div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn btn-primary" onclick="mockQRScan()" style="margin-bottom: 10px;">
+                    Simulate Scan
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('dashboardScreen')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Deployment Form Screen -->
+        <div class="content screen no-nav" id="deploymentFormScreen">
+            <h2 style="text-align: center; margin-bottom: 20px; font-size: 18px;">📦 Create Deployment</h2>
+            
+            <form id="deploymentForm">
+                <div class="form-group">
+                    <label>Vehicle</label>
+                    <input type="text" id="vehicleInput" readonly value="AALI-EV-042 (Tata Ace EV)">
+                </div>
+
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="clientSelect" onchange="updateClientInfo()">
+                        <option value="">-- Choose Client --</option>
+                        <option value="amazon">Amazon</option>
+                        <option value="flipkart">Flipkart</option>
+                        <option value="bigbasket">BigBasket</option>
+                        <option value="swiggy">Swiggy</option>
+                    </select>
+                </div>
+
+                <div class="selected-info" id="clientInfo" style="display: none;">
+                    <div class="info-row">
+                        <span class="label">Hub Location:</span>
+                        <span class="value" id="hubLocation">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Distance:</span>
+                        <span class="value" id="hubDistance">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Estimated Time:</span>
+                        <span class="value" id="estimatedTime">--</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-success" onclick="createDeployment()" style="flex: 1;">
+                        Create & Start Journey
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="showScreen('dashboardScreen')">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="punchModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">⏰</div>
+            <h2 id="modalTitle">Confirm Punch-In</h2>
+            <p id="modalMessage">Are you sure you want to punch in at Parking Hub?</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirmBtn" onclick="confirmAction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let appState = {
+            parkingPunchedIn: false,
+            parkingPunchInTime: null,
+            clientPunchedIn: false,
+            clientPunchInTime: null,
+            currentDeployment: null,
+            currentClient: null,
+            deliveryCount: 0,
+            workTimer: null,
+            clientTimer: null,
+            workSeconds: 0,
+            clientSeconds: 0
+        };
+
+        // Mock Data
+        const clients = {
+            amazon: {
+                name: 'Amazon',
+                location: 'Gurugram Hub',
+                distance: '12 km',
+                time: '25 min',
+                coords: { lat: 28.4595, lng: 77.0266 }
+            },
+            flipkart: {
+                name: 'Flipkart',
+                location: 'Manesar Hub',
+                distance: '18 km',
+                time: '35 min',
+                coords: { lat: 28.3611, lng: 76.9339 }
+            },
+            bigbasket: {
+                name: 'BigBasket',
+                location: 'Dwarka Hub',
+                distance: '8 km',
+                time: '18 min',
+                coords: { lat: 28.5921, lng: 77.0460 }
+            },
+            swiggy: {
+                name: 'Swiggy',
+                location: 'Connaught Place',
+                distance: '15 km',
+                time: '30 min',
+                coords: { lat: 28.6315, lng: 77.2167 }
+            }
+        };
+
+        // Initialize
+        function init() {
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+
+        // Login Function
+        function login() {
+            const employeeId = document.getElementById('employeeId').value;
+            const otp = document.getElementById('otpInput').value;
+
+            if (!employeeId || !otp) {
+                alert('Please enter Employee ID and OTP');
+                return;
+            }
+
+            if (otp.length !== 6) {
+                alert('OTP must be 6 digits');
+                return;
+            }
+
+            // Simulate login success
+            showSuccessModal('✅', 'Login Successful', 'Welcome back, Rajesh Kumar!');
+            
+            setTimeout(() => {
+                closeModal();
+                showScreen('dashboardScreen');
+                updateUI();
+            }, 1500);
+        }
+
+        function showJourneyDetails() {
+            alert('Journey details view - Shows complete timeline with timestamps');
+        }
+
+        function showHistoryScreen() {
+            alert('History view - Shows past attendance and deliveries');
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+            document.getElementById('currentTime').textContent = 
+                `${displayHours}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            return `${h}h ${m}m`;
+        }
+
+        function updateTimers() {
+            if (appState.parkingPunchedIn) {
+                appState.workSeconds++;
+            }
+            
+            if (appState.clientPunchedIn) {
+                appState.clientSeconds++;
+            }
+        }
+
+        // Update UI based on state
+        function updateUI() {
+            updateTimeline();
+            updateActions();
+            updateGPSStatus();
+        }
+
+        function updateTimeline() {
+            const steps = [
+                { status: appState.parkingPunchedIn ? 'completed' : 'pending', time: appState.parkingPunchInTime },
+                { status: appState.currentDeployment ? 'completed' : (appState.parkingPunchedIn ? 'active' : 'pending'), time: appState.currentDeployment ? 'Created' : '' },
+                { status: appState.clientPunchedIn ? 'completed' : (appState.currentDeployment ? 'active' : 'pending'), time: appState.clientPunchInTime },
+                { status: (appState.clientPunchedIn && appState.deliveryCount > 0) ? 'completed' : 'pending', time: '' },
+                { status: 'pending', time: '' }
+            ];
+
+            const container = document.getElementById('timelineContainer');
+            const titles = [
+                'Parking Punch-In',
+                'Create Deployment',
+                'Client Hub Punch-In',
+                'Client Hub Punch-Out',
+                'Parking Punch-Out'
+            ];
+            const locations = [
+                'AALI Parking Hub',
+                'Scan vehicle QR',
+                appState.currentClient ? appState.currentClient.location : 'Client location',
+                'Complete delivery',
+                'End of day'
+            ];
+
+            container.innerHTML = steps.map((step, i) => `
+                <div class="timeline-item">
+                    <div class="timeline-dot ${step.status}">
+                        ${step.status === 'completed' ? '✓' : i + 1}
+                    </div>
+                    <div class="timeline-content">
+                        <div class="title">${titles[i]}</div>
+                        <div class="time">${step.time || (step.status === 'completed' ? 'Completed' : step.status === 'active' ? 'In Progress' : 'Pending')}</div>
+                        <div class="location">${locations[i]}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateActions() {
+            const container = document.getElementById('actionsContainer');
+            let actions = [];
+
+            // Step 1: Parking Punch-In
+            if (!appState.parkingPunchedIn) {
+                actions.push({
+                    icon: '🅿️',
+                    title: 'Parking Punch-In',
+                    subtitle: 'Start your work day',
+                    class: 'primary',
+                    action: 'showParkingPunchInModal'
+                });
+            }
+            // Step 2: After parking punch-in, create deployment
+            else if (appState.parkingPunchedIn && !appState.currentDeployment) {
+                actions.push({
+                    icon: '📱',
+                    title: 'Scan Vehicle QR',
+                    subtitle: 'Create deployment',
+                    class: 'primary',
+                    action: 'showQRScanner'
+                });
+                // Can also punch out if no deployments yet
+                actions.push({
+                    icon: '🏁',
+                    title: 'Parking Punch-Out',
+                    subtitle: 'End work day (no deliveries)',
+                    class: '',
+                    action: 'showParkingPunchOutModal'
+                });
+            }
+            // Step 3: After deployment created, punch in at client
+            else if (appState.currentDeployment && !appState.clientPunchedIn) {
+                actions.push({
+                    icon: '🏢',
+                    title: 'Client Hub Punch-In',
+                    subtitle: `Arrive at ${appState.currentClient.name}`,
+                    class: 'success',
+                    action: 'showClientPunchInModal'
+                });
+            }
+            // Step 4: After client punch-in, allow punch-out
+            else if (appState.clientPunchedIn) {
+                actions.push({
+                    icon: '✅',
+                    title: 'Client Hub Punch-Out',
+                    subtitle: 'Complete delivery',
+                    class: 'danger',
+                    action: 'showClientPunchOutModal'
+                });
+            }
+            // Step 5: After client punch-out, either new deployment or parking punch-out
+            else if (appState.parkingPunchedIn && !appState.currentDeployment && !appState.clientPunchedIn && appState.deliveryCount > 0) {
+                actions.push({
+                    icon: '🔄',
+                    title: 'Create New Deployment',
+                    subtitle: 'Start another delivery',
+                    class: 'primary',
+                    action: 'showQRScanner'
+                });
+                actions.push({
+                    icon: '🏁',
+                    title: 'Parking Punch-Out',
+                    subtitle: 'End your work day',
+                    class: '',
+                    action: 'showParkingPunchOutModal'
+                });
+            }
+
+            container.innerHTML = actions.map(action => `
+                <div class="action-card ${action.class} ${action.disabled ? 'disabled' : ''}" 
+                     onclick="${action.disabled ? '' : action.action + '()'}">
+                    <div class="action-icon">${action.icon}</div>
+                    <div class="action-title">${action.title}</div>
+                    <div class="action-subtitle">${action.subtitle}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateGPSStatus() {
+            const gpsStatus = document.getElementById('gpsStatus');
+            const gpsText = document.getElementById('gpsText');
+
+            if (appState.clientPunchedIn) {
+                gpsStatus.className = 'gps-status';
+                gpsText.textContent = `📍 GPS: ${appState.currentClient.location} (12m accuracy)`;
+            } else if (appState.currentDeployment) {
+                gpsStatus.className = 'gps-status warning';
+                gpsText.textContent = `📍 GPS: En route to ${appState.currentClient.name}`;
+            } else {
+                gpsStatus.className = 'gps-status';
+                gpsText.textContent = '📍 GPS: AALI Parking Hub (8m accuracy)';
+            }
+        }
+
+        // Screen Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Modal Functions
+        let currentModalAction = null;
+
+        function showModal(icon, title, message, btnText, btnClass, action) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            const confirmBtn = document.getElementById('modalConfirmBtn');
+            confirmBtn.textContent = btnText;
+            confirmBtn.className = `btn ${btnClass}`;
+            currentModalAction = action;
+            document.getElementById('punchModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('punchModal').classList.remove('active');
+            currentModalAction = null;
+        }
+
+        function confirmAction() {
+            if (currentModalAction) {
+                currentModalAction();
+            }
+            closeModal();
+        }
+
+        // Action Functions
+        function showParkingPunchInModal() {
+            showModal(
+                '🅿️',
+                'Parking Punch-In',
+                'This will start your work day timer. Make sure you are at AALI Parking Hub.',
+                'Punch In',
+                'btn-primary',
+                performParkingPunchIn
+            );
+        }
+
+        function performParkingPunchIn() {
+            appState.parkingPunchedIn = true;
+            appState.parkingPunchInTime = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // Start work timer
+            appState.workTimer = setInterval(updateTimers, 1000);
+            
+            showSuccessModal('✅', 'Punch-In Successful', 'Your work day has started. Scan vehicle QR to create deployment.');
+            updateUI();
+        }
+
+        function showParkingPunchOutModal() {
+            if (appState.currentDeployment) {
+                showModal(
+                    '⚠️',
+                    'Cannot Punch Out',
+                    'You have an active deployment. Please complete all client deliveries first.',
+                    'OK',
+                    'btn-secondary',
+                    closeModal
+                );
+                return;
+            }
+
+            showModal(
+                '🏁',
+                'Parking Punch-Out',
+                `End your work day? Total work time: ${formatTime(appState.workSeconds)}`,
+                'Punch Out',
+                'btn-danger',
+                performParkingPunchOut
+            );
+        }
+
+        function performParkingPunchOut() {
+            appState.parkingPunchedIn = false;
+            clearInterval(appState.workTimer);
+            
+            showSuccessModal(
+                '🎉',
+                'Work Day Complete!',
+                `Total Hours: ${formatTime(appState.workSeconds)}\nDeliveries: ${appState.deliveryCount}\n\nGreat job today!`
+            );
+            
+            setTimeout(() => {
+                resetDemo();
+            }, 3000);
+        }
+
+        function showQRScanner() {
+            showScreen('qrScannerScreen');
+        }
+
+        function mockQRScan() {
+            setTimeout(() => {
+                showScreen('deploymentFormScreen');
+            }, 1000);
+        }
+
+        function updateClientInfo() {
+            const clientSelect = document.getElementById('clientSelect');
+            const clientInfo = document.getElementById('clientInfo');
+            const clientKey = clientSelect.value;
+
+            if (clientKey) {
+                const client = clients[clientKey];
+                document.getElementById('hubLocation').textContent = client.location;
+                document.getElementById('hubDistance').textContent = client.distance;
+                document.getElementById('estimatedTime').textContent = client.time;
+                clientInfo.style.display = 'block';
+            } else {
+                clientInfo.style.display = 'none';
+            }
+        }
+
+        function createDeployment() {
+            const clientKey = document.getElementById('clientSelect').value;
+            if (!clientKey) {
+                alert('Please select a client');
+                return;
+            }
+
+            appState.currentDeployment = {
+                vehicle: 'AALI-EV-042',
+                client: clientKey,
+                startTime: new Date()
+            };
+            appState.currentClient = clients[clientKey];
+
+            showSuccessModal(
+                '📦',
+                'Deployment Created',
+                `Vehicle: AALI-EV-042\nClient: ${appState.currentClient.name}\n\nYou can now punch in at client hub.`
+            );
+
+            showScreen('dashboardScreen');
+            updateUI();
+        }
+
+        function showClientPunchInModal() {
+            showModal(
+                '🏢',
+                'Client Hub Punch-In',
+                `Punch in at ${appState.currentClient.name} Hub? This will start tracking your time at client location.`,
+                'Punch In',
+                'btn-success',
+                performClientPunchIn
+            );
+        }
+
+        function performClientPunchIn() {
+            appState.clientPunchedIn = true;
+            appState.clientPunchInTime = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            appState.clientTimer = setInterval(updateTimers, 1000);
+            
+            showSuccessModal(
+                '✅',
+                'Client Punch-In Successful',
+                `You are now at ${appState.currentClient.name} Hub. Timer started for delivery tracking.`
+            );
+            updateUI();
+        }
+
+        function showClientPunchOutModal() {
+            showModal(
+                '✅',
+                'Client Hub Punch-Out',
+                `Complete delivery at ${appState.currentClient.name}? Time spent: ${formatTime(appState.clientSeconds)}`,
+                'Complete',
+                'btn-success',
+                performClientPunchOut
+            );
+        }
+
+        function performClientPunchOut() {
+            clearInterval(appState.clientTimer);
+            appState.deliveryCount++;
+            
+            const clientTime = appState.clientSeconds;
+            
+            // Reset client state
+            appState.clientPunchedIn = false;
+            appState.currentDeployment = null;
+            appState.clientSeconds = 0;
+            
+            showSuccessModal(
+                '🎉',
+                'Delivery Complete!',
+                `${appState.currentClient.name} delivery completed\nTime: ${formatTime(clientTime)}\nTotal Deliveries: ${appState.deliveryCount}`
+            );
+            
+            appState.currentClient = null;
+            updateUI();
+        }
+
+        function showSuccessModal(icon, title, message) {
+            showModal(icon, title, message, 'OK', 'btn-primary', closeModal);
+        }
+
+        // Demo Simulation Functions
+        function resetDemo() {
+            clearInterval(appState.workTimer);
+            clearInterval(appState.clientTimer);
+            
+            appState = {
+                parkingPunchedIn: false,
+                parkingPunchInTime: null,
+                clientPunchedIn: false,
+                clientPunchInTime: null,
+                currentDeployment: null,
+                currentClient: null,
+                deliveryCount: 0,
+                workTimer: null,
+                clientTimer: null,
+                workSeconds: 0,
+                clientSeconds: 0
+            };
+            
+            showScreen('loginScreen');
+            document.getElementById('employeeId').value = 'AALI01234';
+            document.getElementById('otpInput').value = '123456';
+        }
+
+        function simulateParkingPunch() {
+            if (!appState.parkingPunchedIn) {
+                performParkingPunchIn();
+            }
+        }
+
+        function simulateVehicleScan() {
+            if (appState.parkingPunchedIn && !appState.currentDeployment) {
+                document.getElementById('clientSelect').value = 'amazon';
+                updateClientInfo();
+                createDeployment();
+            }
+        }
+
+        function simulateClientPunch() {
+            if (appState.currentDeployment && !appState.clientPunchedIn) {
+                performClientPunchIn();
+            }
+        }
+
+        function simulateClientPunchOut() {
+            if (appState.clientPunchedIn) {
+                performClientPunchOut();
+            }
+        }
+
+        function simulateParkingPunchOut() {
+            if (appState.parkingPunchedIn && !appState.currentDeployment) {
+                performParkingPunchOut();
+            }
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
